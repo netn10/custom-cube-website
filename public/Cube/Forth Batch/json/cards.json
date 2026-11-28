@@ -2534,7 +2534,7 @@
     "manaCost": "{3}",
     "type": "Legendary Artifact — Vehicle",
     "rarity": "Rare",
-    "text": "Haste\nYour opponents respect you. (Creatures can’t attack you or block creatures you control unless their controller pays {1} for each creature they control that’s attacking you or blocking a creature you control. Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.)\nCrew 1",
+    "text": "Haste\nYour opponents respect you. (Creatures can’t attack you or block creatures you control unless their controller pays {1} for each creature they control that’s attacking you or blocking a creature you control. You have ward {1}.)\nCrew 1",
     "colors": [],
     "custom": true,
     "archetypes": [
@@ -2544,7 +2544,7 @@
     "toughness": "3",
     "artist": "Julie Dillon",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/forth-batch__colorless__the-20godess-20of-20speed--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__colorless__the-goddess-of-speed--ward.png"
   },
   {
     "id": "the-oracle-provides-fb4",
@@ -2591,7 +2591,7 @@
       "Kozilek, Unfathomable Truth"
     ],
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/forth-batch__colorless__ulamog-2c-20eternal-20consumer--r2--full.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__colorless__ulamog-eternal-consumer--crown.png"
   },
   {
     "id": "new-phyrexia-fb4",
@@ -5106,7 +5106,7 @@
     "manaCost": "{2}{W}{W}",
     "type": "Enchantment",
     "rarity": "Rare",
-    "text": "Ward {2}\nYour opponents respect you twice. (Creatures can’t attack you or block creatures you control unless their controller pays {2} for each creature they control that’s attacking you or blocking a creature you control. Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {2}.)",
+    "text": "Ward {2}\nYour opponents respect you twice. (Creatures can’t attack you or block creatures you control unless their controller pays {2} for each creature they control that’s attacking you or blocking a creature you control. You have ward {2}.)",
     "colors": [
       "W"
     ],
@@ -5114,7 +5114,7 @@
     "archetypes": [],
     "artist": "Anna Steinbauer",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/forth-batch__white__we-20own-20this-20city--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__white__we-own-this-city--ward.png"
   },
   {
     "id": "where-lies-hide-where-truth-reveals-fb4",
@@ -5130,6 +5130,6 @@
     "archetypes": [],
     "artist": "Quentin Deronzier",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/forth-batch__white__where-20truth-20reveals--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__white__where-lies-hide--sideways.png"
   }
 ]

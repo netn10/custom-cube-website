@@ -345,7 +345,7 @@
     "manaCost": "{U}",
     "type": "Instant",
     "rarity": "Common",
-    "text": "Counter target spell unless its controller pays {1}. Your opponents respect you until the end of your next turn. (Creatures can't attack you or block creatures you control unless their controller pays {1} for each creature they control that's attacking you or blocking a creature you control. Whenever you become the target of a spell or ability an opponent controls, counter that spell or ability unless its controller pays {1}.)",
+    "text": "Counter target spell unless its controller pays {1}. Your opponents respect you until the end of your next turn. (Creatures can't attack you or block creatures you control unless their controller pays {1} for each creature they control that's attacking you or blocking a creature you control. You have ward {1}.)",
     "colors": [
       "U"
     ],
@@ -353,7 +353,7 @@
     "archetypes": [],
     "artist": "Lie Setiawan",
     "set": "Set 5",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/fifth-batch__blue__disrespect--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__blue__disrespect--ward.png"
   },
   {
     "id": "gifted-arithmancer-fb5",
