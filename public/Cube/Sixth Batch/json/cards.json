@@ -1263,7 +1263,7 @@
     "set": "Set 6",
     "artist": "Elena Myshkina",
     "relatedTokens": [
-      "1/1 blue Bird"
+      "1/1 blue Insect"
     ],
     "_supersedes": "fleeting-promises-fb1",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/sixth-batch__cards__fleeting-promises.png"
@@ -2753,7 +2753,10 @@
     "toughness": "1",
     "artist": "Ryota Murayama",
     "_supersedes": "brightspark-collector-fb4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/sixth-batch__cards__rockface-village-weaponmaster.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/sixth-batch__cards__rockface-village-weaponmaster.png",
+    "relatedTokens": [
+      "Rockface-Village Weaponmaster"
+    ]
   },
   {
     "id": "savage-clash-sb6",
