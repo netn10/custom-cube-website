@@ -4355,5 +4355,66 @@
     "set": "Set 6",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__black__thalia-rebellious-heretic.png",
     "_supersedes": "thalia-rebelious-heretic-fb4"
+  },
+  {
+    "id": "cherish-sb6",
+    "name": "Cherish",
+    "manaCost": "{R}",
+    "type": "Instant",
+    "rarity": "Rare",
+    "text": "Upload 3. (Create a Memory enchantment token. It has “When this token enters, exile an instant or sorcery card from your hand or graveyard with mana value 3 or less.” and “{2}, Sacrifice this token: Cast a copy of a card exiled with this token without paying its mana cost.”)",
+    "colors": [
+      "R"
+    ],
+    "custom": true,
+    "archetypes": [
+      "Storm"
+    ],
+    "relatedTokens": [
+      "Memory"
+    ],
+    "artist": "Marina Khorosh",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__red__cherish.png",
+    "_supersedes": "steam-preservation-program-tb3"
+  },
+  {
+    "id": "skitterer-incubator-sb6",
+    "name": "Skitterer Incubator",
+    "manaCost": "{G}",
+    "type": "Artifact — Incubator",
+    "rarity": "Common",
+    "text": "This artifact enters with two +1/+1 counters on it.\nWhen this artifact enters, surveil 2.\n{2}: Transform this artifact.",
+    "colors": [
+      "G"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "set": "Set 6",
+    "flavorText": "A mockery of life itself…",
+    "artist": "Randis Albion",
+    "relatedFace": "Colony Perfector",
+    "notes": "Front face of a transforming card; back face is Colony Perfector.",
+    "_supersedes": "skitterer-incubator-fb1",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__green__skitterer-incubator.png"
+  },
+  {
+    "id": "the-remaking-of-you-sb6",
+    "name": "The Remaking of You",
+    "manaCost": "{8}{R}",
+    "type": "Legendary Enchantment",
+    "rarity": "Rare",
+    "text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nYou may cast cards you’ve exiled this turn, and you may spend mana as though it were mana of any color to cast those spells.\nAt the beginning of the end step, exile The Remaking of You.",
+    "colors": [
+      "R"
+    ],
+    "custom": true,
+    "archetypes": [
+      "Self-mill"
+    ],
+    "artist": "Xingxing",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__red__the-remaking-of-you.png",
+    "_supersedes": "searing-seering-fb1"
   }
 ]

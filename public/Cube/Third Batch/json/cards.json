@@ -2713,9 +2713,9 @@
     ],
     "power": "6",
     "toughness": "6",
-    "artist": "Dall-E 3",
+    "artist": "Erik Davis-Heim",
     "set": "Set 3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/third-batch__colorless__savage-20rig--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__colorless__savage-20rig--newart.png"
   },
   {
     "id": "sol-rig-tb3",
@@ -3616,13 +3616,13 @@
     "archetypes": [
       "Token Collection"
     ],
-    "flavorText": "\"If it keeps you warm, happy, and alive, then congrats, you get the rule of Keeping Everything.\"\n—A Note Found By the Sole Survivor",
-    "artist": "Dall-E 3",
+    "flavorText": "\"If it keeps you warm, happy, and alive, then congrats, you get the rule of Keeping Everything.\"\n—The Federationist Survivalist’s Creed",
+    "artist": "Michael MacRae",
     "relatedTokens": [
       "Junk"
     ],
     "set": "Set 3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__red__scavenger-e2-80-99s-20ritual--wm2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__red__scavengers-20ritual--newart.png"
   },
   {
     "id": "seri-fierce-friend-tb3",

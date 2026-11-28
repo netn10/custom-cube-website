@@ -2987,9 +2987,9 @@
     "flavorText": "The Architects salvaged his father to create him; now, he'll salvage them to recreate his father.",
     "power": "3",
     "toughness": "1",
-    "artist": "ChatGPT",
+    "artist": "Telari",
     "set": "Set 1",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/first-batch__black__salvage-20automaton--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/first-batch__black__salvage-20automaton--newart.png"
   },
   {
     "id": "sign-off-fb1",
@@ -3860,9 +3860,9 @@
   },
   {
     "id": "rust-germinator-fb1",
-    "name": "Rust Germinator",
+    "name": "Rustborn Lady",
     "manaCost": "{B}{G}",
-    "type": "Creature — Fungus",
+    "type": "Creature — Dryad Fungus",
     "rarity": "Uncommon",
     "text": "Artifact spells you cast cost {2} less to cast.\nWhenever you cast an artifact spell, sacrifice an artifact. If you do, create two 1/1 green Saproling creature tokens. If you can’t, counter that spell.",
     "colors": [
@@ -3874,15 +3874,15 @@
       "Artifacts",
       "Token Collection"
     ],
-    "flavorText": "Garbage in, garbage with legs out.",
+    "flavorText": "“My children are made of what must be cleansed. Rejoice, for you and they will be as one.”",
     "power": "2",
     "toughness": "2",
-    "artist": "ChatGPT",
+    "artist": "Tyler Jacobson",
     "relatedTokens": [
       "1/1 green Saproling"
     ],
     "set": "Set 1",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/first-batch__gold__bg__rust-20germinator--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/first-batch__rustborn-20lady.png"
   },
   {
     "id": "salvage-scraps-fb1",
