@@ -2460,7 +2460,7 @@
   },
   {
     "id": "mox-amethyst-fb4",
-    "name": "Mox Amethyst",
+    "name": "Mox Nyx",
     "manaCost": "{0}",
     "type": "Legendary Enchantment Artifact",
     "rarity": "Mythic Rare",
@@ -2471,9 +2471,9 @@
       "Enchantments"
     ],
     "flavorText": "\"Gathering the stars, fourteen gods entrusted Purphoros to forge them into one perfect jewel, which they hurled to the earth — and from its impact, humanity emerged.\"\n—Theros' Tale of Creation",
-    "artist": "ChatGPT o4",
+    "artist": "Jperezp55 (Edited by me)",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/forth-batch__colorless__mox-20amethyst--r2--full.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__colorless__mox-20nyx.png"
   },
   {
     "id": "pizza-oven-fb4",
@@ -2487,8 +2487,7 @@
     "archetypes": [
       "Token Collection"
     ],
-    "flavorText": "Asmoranomardicadaistinaculdacar got nothing on this.",
-    "artist": "ChatGPT 4o",
+    "artist": "chiptrillino",
     "relatedTokens": [
       "Cheese",
       "Dough",
@@ -2496,7 +2495,7 @@
       "Pizza"
     ],
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__colorless__pizza-20oven--wm2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__colorless__pizza-20oven--newart.png"
   },
   {
     "id": "soul-ring-fb4",
