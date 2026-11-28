@@ -4695,5 +4695,30 @@
     "artist": "Claude",
     "set": "Set 6",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__gold__kiss-marry-kill.png"
+  },
+  {
+    "id": "bloody-mary-of-no-regrets-sb6",
+    "name": "Bloody Mary, of No Regrets",
+    "manaCost": "{2}{W}",
+    "type": "Legendary Creature — Demon Pilot",
+    "rarity": "Rare",
+    "text": "When this creature enters, create a 4/3 Vehicle artifact token named Sweat with crew 1.\nWhen this creature dies, create a 3/4 Vehicle artifact token named Tears with crew 1.\n{3}{W}, Exile this card from your graveyard: Target Vehicle you control becomes an artifact creature until end of turn.",
+    "colors": [
+      "W"
+    ],
+    "custom": true,
+    "archetypes": [
+      "Vehicles"
+    ],
+    "power": "2",
+    "toughness": "2",
+    "artist": "Katsuya Terada",
+    "relatedTokens": [
+      "Sweat",
+      "Tears"
+    ],
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__white__bloody-mary-of-no-regrets.png",
+    "_supersedes": "matron-of-porcelain-fb4"
   }
 ]
