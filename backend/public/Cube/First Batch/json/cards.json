@@ -2923,7 +2923,11 @@
     ],
     "flavorText": "The Rakdos Cult occasionally hosts \"normal\" parties to maintain the facade of not being JUST a murder cult.",
     "relatedTokens": [
-      "Fireworks"
+      "White Fireworks",
+      "Blue Fireworks",
+      "Black Fireworks",
+      "Red Fireworks",
+      "Green Fireworks"
     ],
     "artist": "ChatGPT",
     "set": "Set 1",
@@ -3982,7 +3986,11 @@
     ],
     "artist": "DALL-E 3",
     "relatedTokens": [
-      "Firework"
+      "White Fireworks",
+      "Blue Fireworks",
+      "Black Fireworks",
+      "Red Fireworks",
+      "Green Fireworks"
     ],
     "set": "Set 1",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/first-batch__gold__br__pyrotechnical-20cauldron.png"

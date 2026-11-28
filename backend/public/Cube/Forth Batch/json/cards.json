@@ -2038,7 +2038,11 @@
       "Token Collection"
     ],
     "relatedTokens": [
-      "Firework"
+      "White Fireworks",
+      "Blue Fireworks",
+      "Black Fireworks",
+      "Red Fireworks",
+      "Green Fireworks"
     ],
     "artist": "Dall-E 3",
     "_supersedes": "pyrotechnical-cauldron-fb1",

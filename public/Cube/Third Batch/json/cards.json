@@ -1921,7 +1921,11 @@
     "artist": "Osot",
     "_supersedes": "night-to-remamber-fb1",
     "relatedTokens": [
-      "Fireworks"
+      "White Fireworks",
+      "Blue Fireworks",
+      "Black Fireworks",
+      "Red Fireworks",
+      "Green Fireworks"
     ],
     "set": "Set 3",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__changes-20from-20set-201__buffs__night-20to-20remember--wm2.png"
