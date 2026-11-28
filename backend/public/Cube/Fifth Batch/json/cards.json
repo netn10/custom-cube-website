@@ -516,18 +516,18 @@
   },
   {
     "id": "mox-crimson-fb5",
-    "name": "Mox Crimson",
+    "name": "Mox Amethyst",
     "manaCost": "{0}",
-    "type": "Legendary Artifact",
+    "type": "Legendary Mono Artifact",
     "rarity": "Mythic Rare",
-    "text": "Raid — {T}: Add one mana of any color. Activate only if you attacked this turn.",
+    "text": "Adds one mana of any color to your mana pool. Can only be used if you declared an attack this turn. Tapping this artifact can be played as an interrupt.",
     "colors": [],
     "custom": true,
     "archetypes": [],
     "flavorText": "\"War is ugly, chaotic, and unrelenting. It tests us at our highest and breaks us at our lowest. And yet, the fight itself must be beautiful, orderly, and calculated. May we always remember how to become whole after we are broken.\"\n—Alesha's First Poem of War",
-    "artist": "Nano Banana",
+    "artist": "Dan Frazier",
     "set": "Set 5",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/fifth-batch__colorless__mox-20crimson.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__colorless__mox-20amethyst--oldborder.png"
   },
   {
     "id": "the-custom-cube-fb5",
