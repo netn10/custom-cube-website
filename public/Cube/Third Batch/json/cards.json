@@ -1381,10 +1381,10 @@
     "custom": true,
     "archetypes": [],
     "flavorText": "\"Flesh is frail, metal is flawed, together they endure.\"",
-    "artist": "DALL-E 3",
+    "artist": "D5CC",
     "relatedFace": "Benzir, Archdruid of Temple Might",
     "set": "Set 3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/third-batch__black__temple-20might-20ruins.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__black__temple-20might-20ruins--newart.png"
   },
   {
     "id": "zebzeb-first-day-at-the-job-tb3",
@@ -3243,9 +3243,9 @@
     "custom": true,
     "archetypes": [],
     "flavorText": "They say if you drive there at 13:13, headlights appear—hovering, watching. Survivors fall silent… until they vanish, and the world forgets they ever existed.",
-    "artist": "Dall-E 3",
+    "artist": "Ayalon (Edited by me)",
     "set": "Set 3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__lands__that-20damned-20road--wm2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__lands__that-20damned-20road--ayalon.png"
   },
   {
     "id": "the-open-road-tb3",

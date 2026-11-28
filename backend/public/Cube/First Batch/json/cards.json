@@ -3656,20 +3656,20 @@
   },
   {
     "id": "map-to-the-sunken-vault-fb1",
-    "name": "Map to the Sunken Vault",
+    "name": "Atlas of Lost Dreams",
     "manaCost": "{2}",
     "type": "Legendary Artifact — Map",
     "rarity": "Mythic Rare",
-    "text": "At the start of the game, you may reveal one copy of this card from your library. If you do, conjure a card named The Sunken Vault into your library, then shuffle.\nLandfall — Whenever a land you control enters, you may return Map to the Sunken Vault from your graveyard to your hand.\n{1}, {T}, Sacrifice Map to the Sunken Vault: Target creature you control explores. Activate only as a sorcery.",
+    "text": "At the start of the game, you may reveal one copy of this card from your library. If you do, conjure a card named Vault of Broken Dreams into your library, then shuffle.\nLandfall — Whenever a land you control enters, you may return Atlas of Lost Dreams from your graveyard to your hand.\n{1}, {T}, Sacrifice Atlas of Lost Dreams: Target creature you control explores. Activate only as a sorcery.",
     "colors": [],
     "custom": true,
     "archetypes": [],
     "relatedTokens": [
-      "The Sunken Vault"
+      "Vault of Broken Dreams"
     ],
-    "artist": "ChatGPT",
+    "artist": "Cameron Scott Davis",
     "set": "Set 1",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/first-batch__colorless__map-20to-20the-20sunken-20vault--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/first-batch__colorless__atlas-20of-20lost-20dreams.png"
   },
   {
     "id": "mobilizer-of-the-machines-fb1",

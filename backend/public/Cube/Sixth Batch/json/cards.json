@@ -3538,7 +3538,7 @@
     "manaCost": "{1}{G}",
     "type": "Sorcery",
     "rarity": "Common",
-    "text": "Mill two cards. Create a tapped Powerstone token. (It’s an artifact with “{T}: Add {C}. This mana can’t be spent to cast a nonartifact spell.”)\nFlashback {1}{G}\nFlashback—Exile an artifact card from your graveyard.",
+    "text": "Mill two cards. Create a tapped Powerstone token. (It’s an artifact with “{T}: Add {C}. This mana can’t be spent to cast a nonartifact spell.”)\nFlashback {1}{G} or exile an artifact card from your graveyard.",
     "colors": [
       "G"
     ],
@@ -3553,7 +3553,7 @@
       "Powerstone"
     ],
     "_supersedes": "argoth-s-findings-tb3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/sixth-batch__cards__what-argoth-had.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__what-argoth-had--or-flashback.png"
   },
   {
     "id": "whisper-twice-sb6",
