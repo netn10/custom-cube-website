@@ -4436,5 +4436,264 @@
     "set": "Set 6",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__colorless__moxithopter.png",
     "_supersedes": "moxwagen-fb1"
+  },
+  {
+    "id": "sweet-nightmares-sb6",
+    "name": "Sweet Nightmares",
+    "manaCost": "{B}",
+    "type": "Sorcery",
+    "rarity": "Rare",
+    "text": "Target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card and creates a 3/3 black Dog Nightmare creature token.",
+    "colors": [
+      "B"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "“You forgot me, mother. Was the warmth of my fur not enough?”",
+    "artist": "makki",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__black__sweet-nightmares.png"
+  },
+  {
+    "id": "the-hollow-shepherd-sb6",
+    "name": "The Hollow Shepherd",
+    "manaCost": "{3}",
+    "type": "Legendary Artifact Creature — Golem",
+    "rarity": "Rare",
+    "text": "Sheep creatures you control get +1/+1.\n{5}, {T}: Reveal cards from the cube at random until you reveal a creature card. Put it onto the battlefield. It enters with no abilities and is a green Sheep with base power and toughness 2/2.",
+    "colors": [],
+    "custom": true,
+    "archetypes": [],
+    "power": "2",
+    "toughness": "2",
+    "artist": "Peter Goodfellow",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__colorless__the-hollow-shepherd.png"
+  },
+  {
+    "id": "fall-from-grace-sb6",
+    "name": "Fall From Grace",
+    "manaCost": "{B}",
+    "type": "Instant",
+    "rarity": "Uncommon",
+    "text": "Destroy target worthy creature. (A creature is worthy if it’s a legendary non-Villain that’s red and/or white.)\nCycling {2}",
+    "colors": [
+      "B"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "“What is a hero, but a villain realizing their true potential?”\n—The Vile Three",
+    "artist": "Anne Stokes",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__black__fall-from-grace.png"
+  },
+  {
+    "id": "mourn-a-friend-sb6",
+    "name": "Mourn a Friend",
+    "manaCost": "{2}{B}",
+    "type": "Sorcery",
+    "rarity": "Rare",
+    "text": "Choose up to X {P} worth of modes, where X’s the number of creature cards in your graveyard. You may choose the same mode more than once.\n{P}{P}: Draw a card.\n{P}{P}{P}{P}: Return target creature card from your graveyard to the battlefield.",
+    "colors": [
+      "B"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "artist": "Kiri Leonard",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__black__mourn-a-friend.png"
+  },
+  {
+    "id": "mulligan-sb6",
+    "name": "Mulligan",
+    "manaCost": "{U}",
+    "type": "Sorcery",
+    "rarity": "Rare",
+    "text": "Mulligan.",
+    "colors": [
+      "U"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "artist": "WOTC",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__blue__mulligan.png"
+  },
+  {
+    "id": "constellation-equi-caelestes-sb6",
+    "name": "Constellation — Equi Caelestes",
+    "manaCost": "",
+    "type": "Celestial Enchantment Creature — Horse",
+    "rarity": "Rare",
+    "text": "(This card can’t start in your starting deck. It starts in your celestial zone.)\nFlying\nWhenever you draw your fourth card during your turn, you may put this card from your celestial zone onto the battlefield. If you do, you may cast a card from your hand without paying its mana cost.",
+    "colors": [],
+    "custom": true,
+    "archetypes": [],
+    "power": "4",
+    "toughness": "4",
+    "artist": "makki",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__colorless__constellation-equi-caelestes.png"
+  },
+  {
+    "id": "blessing-of-seasons-sb6",
+    "name": "Blessing of Seasons",
+    "manaCost": "{2}{G}{U}",
+    "type": "Enchantment",
+    "rarity": "Rare",
+    "text": "Cumulative upkeep {1} (At the beginning of your upkeep, put an age counter on this permanent, then sacrifice it unless you pay its upkeep cost for each age counter on it.)\nAt the beginning of your first main phase, for each age counter on this enchantment, reveal the top card of your library. If it’s a land card, put it onto the battlefield. Otherwise, put that card into your hand.",
+    "colors": [
+      "U",
+      "G"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "artist": "Wenwen Liao",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__gold__blessing-of-seasons.png"
+  },
+  {
+    "id": "guardian-of-the-swans-sb6",
+    "name": "Guardian of the Swans",
+    "manaCost": "{W/U}{W/U}",
+    "type": "Creature — Human Soldier Cleric",
+    "rarity": "Rare",
+    "text": "Flash\nDefender, haste\n{T}: Until end of turn, if a source would deal damage to another target creature, prevent that damage. The source’s controller draws cards equal to the damage prevented this way.",
+    "colors": [
+      "W",
+      "U"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "“If pain shapes what we are, imagine what its absence can shape.”",
+    "power": "0",
+    "toughness": "3",
+    "artist": "kgehrmann",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__gold__guardian-of-the-swans.png"
+  },
+  {
+    "id": "the-counselor-of-otterworld-sb6",
+    "name": "The Counselor of Otterworld",
+    "manaCost": "{1}{U}{R}",
+    "type": "Legendary Creature — Otter Avatar",
+    "rarity": "Mythic Rare",
+    "text": "Prowess, prowess\n{3}{U}{R}: Reveal random cards from the Cube until you reveal three noncreature, nonland cards. Until end of turn, you may cast them. Add {W}{U}{B}{R}{G}. Activate only once.",
+    "colors": [
+      "U",
+      "R"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "It speaks of shapes and colors incomprehensible. Blessed be those who understand.",
+    "power": "3",
+    "toughness": "3",
+    "artist": "Mat Miller",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__gold__the-counselor-of-otterworld.png"
+  },
+  {
+    "id": "regenerate-the-world-sb6",
+    "name": "Regenerate the World",
+    "manaCost": "{2}{G}{G}",
+    "type": "Sorcery",
+    "rarity": "Rare",
+    "text": "Destroy all lands, then each player returns all land cards from their graveyard to the battlefield tapped.",
+    "colors": [
+      "G"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "Each season the Grove Lady burns what she has grown, that the soil might forget its scars and begin again. Nothing truly lives until it has first been allowed to end.",
+    "artist": "makki",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__green__regenerate-the-world.png"
+  },
+  {
+    "id": "glaring-issue-sb6",
+    "name": "Glaring Issue",
+    "manaCost": "{W}",
+    "type": "Instant",
+    "rarity": "Rare",
+    "text": "Exile target spell. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "colors": [
+      "W"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "“The solution is as clear as day.”",
+    "artist": "LuckerDraws",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__white__glaring-issue.png"
+  },
+  {
+    "id": "otherworldly-tutor-sb6",
+    "name": "Otherworldly Tutor",
+    "manaCost": "{W}{W}",
+    "type": "Sorcery",
+    "rarity": "Rare",
+    "text": "Each player may search their library for a card and put that card into their hand. Then each player who searched their library this way shuffles.",
+    "colors": [
+      "W"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "On Maargba, once every century, a woman and a goddess are born together. Each rules the other’s realm—mortal and divine—so that neither world is guided without the wisdom of the other.",
+    "artist": "Sam Guay",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__white__otherworldly-tutor.png"
+  },
+  {
+    "id": "rock-paper-scissors-sb6",
+    "name": "Rock // Paper // Scissors",
+    "manaCost": "{B} // {B} // {B}",
+    "type": "Sorcery // Sorcery // Sorcery",
+    "rarity": "Rare",
+    "text": "Rock {B}\nRock deals 2 damage to target creature. You lose 2 life.\n//\nPaper {B}\nSurveil 2, then draw a card. You lose 2 life.\n//\nScissors {B}\nDestroy target enchantment. You lose 2 life.\n\nFuse (You may cast any number of halves of this card from your hand.)",
+    "colors": [
+      "B"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "Rock breaks scissors. Bones, too. // Paper covers rock, and every secret with it. // Scissors cut paper, and every bond that holds you.",
+    "artist": "Claude",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__black__rock-paper-scissors.png"
+  },
+  {
+    "id": "past-present-future-sb6",
+    "name": "Past // Present // Future",
+    "manaCost": "{2}{U} // {2}{U} // {2}{U}",
+    "type": "Sorcery // Sorcery // Sorcery",
+    "rarity": "Rare",
+    "text": "Past {2}{U}\nReturn target instant or sorcery card from your graveyard to your hand.\n//\nPresent {2}{U}\nAfter this main phase, there is an additional upkeep step.\n//\nFuture {2}{U}\nPut target creature on top of its owner’s library.\n\nFuse (You may cast any number of halves of this card from your hand.)",
+    "colors": [
+      "U"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "Nothing is truly lost. It is only waiting to be remembered. // Now is the only moment that has ever been real. // Tomorrow is just a card you haven’t drawn yet.",
+    "artist": "Claude",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__blue__past-present-future.png"
+  },
+  {
+    "id": "kiss-marry-kill-sb6",
+    "name": "Kiss // Marry // Kill",
+    "manaCost": "{1}{R} // {1}{W} // {1}{B}",
+    "type": "Sorcery // Sorcery // Sorcery",
+    "rarity": "Rare",
+    "text": "Kiss {1}{R}\nGain control of target creature until end of turn. It gains haste until end of turn.\n//\nMarry {1}{W}\nPut a +1/+1 counter on each of up to two target creatures. Untap them. They gain lifelink until end of turn.\n//\nKill {1}{B}\nAt the beginning of the next end step, you may sacrifice a creature. When you do, destroy target creature and draw a card.\n\nFuse (You may cast any number of halves of this card from your hand.)",
+    "colors": [
+      "W",
+      "B",
+      "R"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "One kiss, and they’ll follow you anywhere. // “Till death do us part.” That may come sooner than you think. // Every round of the game ends the same way.",
+    "artist": "Claude",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__gold__kiss-marry-kill.png"
   }
 ]
