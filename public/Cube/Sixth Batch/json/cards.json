@@ -4416,5 +4416,25 @@
     "set": "Set 6",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__red__the-remaking-of-you.png",
     "_supersedes": "searing-seering-fb1"
+  },
+  {
+    "id": "moxithopter-sb6",
+    "name": "Moxithopter",
+    "manaCost": "{0}",
+    "type": "Artifact — Vehicle",
+    "rarity": "Mythic Rare",
+    "text": "Flying\n{T}: Add {C}. Put a stun counter on this Vehicle if it’s not a creature.\nCrew 1",
+    "colors": [],
+    "custom": true,
+    "archetypes": [
+      "Vehicles"
+    ],
+    "flavorText": "A tool for mankind, untainted by the wishes of machines.",
+    "power": "0",
+    "toughness": "2",
+    "artist": "Rogier van de Beek",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__colorless__moxithopter.png",
+    "_supersedes": "moxwagen-fb1"
   }
 ]
