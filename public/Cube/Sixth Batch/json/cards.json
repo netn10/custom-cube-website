@@ -2958,7 +2958,10 @@
     "toughness": "2",
     "artist": "pby95 (I edited a little)",
     "_supersedes": "malakir-highborn-fb1",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__spoiled-high-blood--wm2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__spoiled-high-blood--wm2.png",
+    "relatedTokens": [
+      "Blood Pet"
+    ]
   },
   {
     "id": "starfallen-vale-sb6",
