@@ -2044,10 +2044,9 @@
       "Red Fireworks",
       "Green Fireworks"
     ],
-    "artist": "Dall-E 3",
     "_supersedes": "pyrotechnical-cauldron-fb1",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/forth-batch__changes__nerf__pyrotechnical-20cauldron--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__gold__pyrotechnical-cauldron--blank-art.png"
   },
   {
     "id": "untold-prosperity-fb4",
@@ -4830,9 +4829,8 @@
     "power": "2",
     "toughness": "1",
     "flavorText": "From barking through the nights of his puphood to ringing his bell until dawn as an adult, his proficiency was never in question — only his methods.",
-    "artist": "ChatGPT o4",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/forth-batch__white__monastery-20alarmist.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__white__monastery-alarmist--blank-art.png"
   },
   {
     "id": "more-money-more-problems-fb4",
@@ -4868,9 +4866,9 @@
     "custom": true,
     "archetypes": [],
     "flavorText": "\"Dreams are paradoxical. They offer freedom, yet trap the mind in its own desires.\"\n—Olka, Mistmeadow witch",
-    "artist": "ChatGPT o4",
+    "artist": "Yusuke Murata",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/forth-batch__white__nightmare-20fracture.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__white__nightmare-fracture--yusuke-murata.png"
   },
   {
     "id": "out-of-body-experience-fb4",

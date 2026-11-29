@@ -1985,9 +1985,8 @@
     "flavorText": "She escaped the cold Simic lab—hungry, sad, but lucky to find the Gruul Clans, where food was plenty and she was worshipped as she deserved.",
     "power": "3",
     "toughness": "3",
-    "artist": "Imagen 2",
     "_supersedes": "maakian-nodorog-fb4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/sixth-batch__cards__maakian-nodorog--full.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__maakian-nodorog--blank-art.png"
   },
   {
     "id": "magecaster-page-sb6",
@@ -2704,13 +2703,12 @@
     "flavorText": "The fiercest heart protects the vulnerable.",
     "power": "2",
     "toughness": "2",
-    "artist": "ChatGPT o4",
     "relatedTokens": [
       "1/1 green Cat"
     ],
     "relatedFace": "Seri, Fierce Friend",
     "_supersedes": "rin-loyal-friend-tb3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/sixth-batch__cards__rin-loyal-friend.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__rin-loyal-friend--blank-art.png"
   },
   {
     "id": "road-kill-sb6",
@@ -2818,13 +2816,12 @@
     "flavorText": "The most loyal claws punish the invaders.",
     "power": "2",
     "toughness": "2",
-    "artist": "ChatGPT o4",
     "relatedTokens": [
       "1/1 green Dog"
     ],
     "relatedFace": "Rin, Loyal Friend",
     "_supersedes": "seri-fierce-friend-tb3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__seri-fierce-friend--wm2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__seri-fierce-friend--blank-art.png"
   },
   {
     "id": "shattering-sound-sb6",
@@ -4726,5 +4723,27 @@
     "set": "Set 6",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__white__bloody-mary-of-no-regrets.png",
     "_supersedes": "matron-of-porcelain-fb4"
+  },
+  {
+    "id": "thalada-queen-of-beasts-sb6",
+    "name": "Thalada, Queen of Beasts",
+    "manaCost": "{G}{G}",
+    "type": "Legendary Creature — Elf Warrior",
+    "rarity": "Rare",
+    "text": "Vigilance\nCreatures you control have hexproof during combat.\n{2}{U}: Put a prowess counter on target creature.",
+    "colors": [
+      "G"
+    ],
+    "custom": true,
+    "archetypes": [
+      "Prowess"
+    ],
+    "power": "2",
+    "toughness": "3",
+    "flavorText": "\"You hide behind the artificial to imitate a fraction of our power… pitiful.\"",
+    "artist": "Grafit Studio",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__green__thalada-queen-of-beasts.png",
+    "_supersedes": "thaldrin-the-rune-bearer-fb4"
   }
 ]
