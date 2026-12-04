@@ -5,7 +5,7 @@ import Link from 'next/link';
 import CardArt from '@/components/CardArt';
 import { useState, useRef, useEffect } from 'react';
 import { FaDice, FaRandom, FaCalculator, FaSearch, FaPlusCircle, FaList, FaRobot, FaDownload } from 'react-icons/fa';
-import { getBotDraftPick, getDraftPack, getMultipleDraftPacks, getSuggestions, addSuggestion, uploadSuggestionImage, getChatGPTCards, getChatGPTResponse, getChatGPTResponseAlt, getRandomPack, getShowDecks, API_BASE_URL, getImageSrc } from '@/lib/api';
+import { getBotDraftPick, getDraftPack, getMultipleDraftPacks, getSuggestions, addSuggestion, uploadSuggestionImage, getChatGPTCards, getCardAIResponse, getRandomPack, getShowDecks, API_BASE_URL, getImageSrc } from '@/lib/api';
 
 type Tool = {
   id: string;
@@ -3861,8 +3861,8 @@ function AskChatGPT() {
     try {
       setIsGenerating(true);
       
-      // Get response from ChatGPT API using the card's prompt field
-      const response = await getChatGPTResponseAlt(card.prompt);
+      // The backend sends the card's own prompt field to ChatGPT.
+      const response = await getCardAIResponse(card.id, 'card_prompt');
       setChatGPTResponse(response.response);
       
     } catch (err) {

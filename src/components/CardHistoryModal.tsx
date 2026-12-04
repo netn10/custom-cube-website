@@ -107,8 +107,8 @@ export default function CardHistoryModal({ cardId, isOpen, onClose }: CardHistor
 
   // Function to delete a history entry
   const handleDeleteHistoryEntry = async (entryId: string) => {
-    if (!token) {
-      setError('Authentication required to delete history entries');
+    if (!token || !isAdmin) {
+      setError('Only admins can delete history entries');
       return;
     }
 
@@ -424,9 +424,9 @@ export default function CardHistoryModal({ cardId, isOpen, onClose }: CardHistor
                   </div>
                 </div>
                 <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-2">History Versions</h3>
-                {!token && (
+                {!isAdmin && (
                   <div className="mb-2 p-2 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded text-xs text-blue-700 dark:text-blue-300">
-                    🔒 Login to delete history entries
+                    🔒 Only admins can delete history entries
                   </div>
                 )}
               </div>
@@ -474,8 +474,8 @@ export default function CardHistoryModal({ cardId, isOpen, onClose }: CardHistor
                         <div className="flex-grow">
                           <div className="flex justify-between items-start gap-2">
                             <div className="font-medium flex-grow">{item.version_data.name}</div>
-                            {/* Delete button for authenticated users */}
-                            {token ? (
+                            {/* Delete button: the backend only lets admins delete history */}
+                            {token && isAdmin ? (
                               <button
                                 onClick={(e) => {
                                   e.stopPropagation();
@@ -492,7 +492,7 @@ export default function CardHistoryModal({ cardId, isOpen, onClose }: CardHistor
                                 )}
                               </button>
                             ) : (
-                              <div className="text-xs text-gray-400 dark:text-gray-500 italic flex-shrink-0" title="Login to delete">
+                              <div className="text-xs text-gray-400 dark:text-gray-500 italic flex-shrink-0" title="Only admins can delete">
                                 🔒
                               </div>
                             )}

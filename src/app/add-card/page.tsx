@@ -156,12 +156,14 @@ export default function AddCard(): JSX.Element {
     try {
       const formData = new FormData();
       formData.append('image', file);
+      // Admin-only endpoint: send the login token.
       const res = await fetch(`${API_BASE_URL}/chatgpt-analyze-card`, {
         method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
         body: formData,
       });
-      if (!res.ok) throw new Error('Failed to analyze image');
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Failed to analyze image (${res.status})`);
       setChatGPTJson(JSON.stringify(data, null, 2));
     } catch (err: any) {
       setChatGPTError(err.message || 'Error analyzing image');

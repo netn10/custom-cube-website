@@ -5,22 +5,34 @@ from flask_cors import CORS
 from pymongo import MongoClient
 import os
 from bson import ObjectId
+from bson.errors import InvalidId
 from dotenv import load_dotenv
 import json
 import glob
+import ipaddress
 import random
 import re
+import secrets
+import socket
 from datetime import datetime, timedelta
 import requests
+from requests.adapters import HTTPAdapter
 import jwt
 from functools import wraps
 from werkzeug.security import generate_password_hash, check_password_hash
 import time
-from urllib.parse import unquote
+from urllib.parse import unquote, urljoin, urlparse
 import base64
+
+# Configure logging before anything logs; a later basicConfig() call is a no-op.
+logging.basicConfig(level=logging.INFO)
 
 # Load environment variables
 load_dotenv()
+
+# True for the local dev server (`python app.py`). Under gunicorn this module is
+# imported as "app", so this is False in production.
+RUNNING_DEV_SERVER = __name__ == "__main__"
 
 # Helper function to escape regex special characters
 def escape_regex_pattern(pattern):
@@ -257,79 +269,41 @@ def _init_db():
 
 db, USING_JSON_FALLBACK = _init_db()
 
-# Simple in-memory cache for historical data
-# Cache structure: {cache_key: {'data': result, 'timestamp': time.time()}}
-historical_cache = {}
-CACHE_TTL = 300  # 5 minutes cache TTL
+# Accounts need a shared, persistent database. The JSON fallback is an in-memory
+# mongomock db private to each gunicorn worker and wiped on restart, so accounts
+# there would split across workers and vanish. Only the single-process local dev
+# server may use accounts on the fallback.
+ACCOUNTS_ENABLED = (not USING_JSON_FALLBACK) or RUNNING_DEV_SERVER
 
-# Add card cache for frequently accessed cards
+# Per-worker cache of plain data (never Flask Responses) for card lookups.
+# Keys are namespaced: "card:<id or name>" for /api/cards/<id>, and
+# "cards:<all query params>" for exact-name /api/cards searches.
+# Cleared on every card write.
 card_cache = {}
-CARD_CACHE_TTL = 60  # 1 minute cache TTL for individual cards
+CARD_CACHE_TTL = 60  # seconds
+CARD_CACHE_MAX_ENTRIES = 200
 
-def get_cached_or_query(cache_key, query_func):
-    """Get data from cache or execute query and cache result"""
-    current_time = time.time()
-    
-    # Check if we have cached data that's still valid
-    if cache_key in historical_cache:
-        cached_item = historical_cache[cache_key]
-        if current_time - cached_item['timestamp'] < CACHE_TTL:
-            return cached_item['data']
-        else:
-            # Remove expired cache entry
-            del historical_cache[cache_key]
-    
-    # Execute query and cache result
-    result = query_func()
-    historical_cache[cache_key] = {
-        'data': result,
-        'timestamp': current_time
-    }
-    
-    # Clean up old cache entries periodically (simple cleanup)
-    if len(historical_cache) > 100:  # Arbitrary limit
-        expired_keys = [
-            key for key, value in historical_cache.items()
-            if current_time - value['timestamp'] > CACHE_TTL
-        ]
-        for key in expired_keys:
-            del historical_cache[key]
-    
-    return result
 
-def get_cached_card(card_name, query_func):
-    """Get card from cache or execute query and cache result"""
-    current_time = time.time()
-    cache_key = f"card_{card_name.lower()}"
-    
-    # Check if we have cached data that's still valid
-    if cache_key in card_cache:
-        cached_item = card_cache[cache_key]
-        if current_time - cached_item['timestamp'] < CARD_CACHE_TTL:
-            return cached_item['data']
-        else:
-            # Remove expired cache entry
-            del card_cache[cache_key]
-    
-    # Execute query and cache result
+def get_cached_card(cache_key, query_func):
+    """Return query_func()'s result, cached for CARD_CACHE_TTL seconds."""
+    now = time.time()
+    cached = card_cache.get(cache_key)
+    if cached and now - cached["timestamp"] < CARD_CACHE_TTL:
+        return cached["data"]
+
     result = query_func()
-    card_cache[cache_key] = {
-        'data': result,
-        'timestamp': current_time
-    }
-    
-    # Clean up old cache entries periodically
-    if len(card_cache) > 200:  # Higher limit for card cache
-        expired_keys = [
-            key for key, value in card_cache.items()
-            if current_time - value['timestamp'] > CARD_CACHE_TTL
-        ]
-        for key in expired_keys:
+    card_cache.pop(cache_key, None)  # re-insert so dict order stays oldest-first
+    card_cache[cache_key] = {"data": result, "timestamp": now}
+
+    if len(card_cache) > CARD_CACHE_MAX_ENTRIES:
+        expired = [k for k, v in card_cache.items() if now - v["timestamp"] > CARD_CACHE_TTL]
+        for key in expired:
             del card_cache[key]
-    
-    return result
+        # Still over the cap with fresh entries: drop the oldest.
+        while len(card_cache) > CARD_CACHE_MAX_ENTRIES:
+            del card_cache[next(iter(card_cache))]
 
-logging.basicConfig(level=logging.INFO)
+    return result
 
 # Function to create necessary indexes for performance
 def create_indexes():
@@ -378,9 +352,32 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv(
     "SECRET_KEY", "dev_secret_key_change_in_production"
 )
-app.config["JWT_SECRET_KEY"] = os.getenv(
-    "JWT_SECRET_KEY", "jwt_secret_key_change_in_production"
-)
+def _load_jwt_secret():
+    """Return the key that signs login tokens.
+
+    Never fall back to a key published in the repo: anyone could forge tokens.
+    Without JWT_SECRET_KEY, a random key is safe only where nobody can log in
+    (accounts disabled) or where one process serves every request (dev server).
+    """
+    global ACCOUNTS_ENABLED
+    secret = os.getenv("JWT_SECRET_KEY", "")
+    if secret and "change_in_production" not in secret:
+        return secret
+    if ACCOUNTS_ENABLED and not RUNNING_DEV_SERVER:
+        # Several workers can't share a random key, and a published one lets anyone
+        # forge logins. Keep the site up (card browsing needs no key) and turn
+        # accounts off until a private key is configured.
+        logging.error(
+            "JWT_SECRET_KEY is not set to a private random value: accounts are disabled "
+            "until it is set."
+        )
+        ACCOUNTS_ENABLED = False
+    elif ACCOUNTS_ENABLED:
+        logging.warning("JWT_SECRET_KEY not set; using a random key (logins reset on restart).")
+    return secrets.token_hex(32)
+
+
+app.config["JWT_SECRET_KEY"] = _load_jwt_secret()
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=24)
 
 # Configure CORS to allow specific origins and credentials
@@ -418,73 +415,49 @@ class MongoJSONEncoder(json.JSONEncoder):
 app.json_encoder = MongoJSONEncoder
 
 
-# Authentication decorators
-def token_required(f):
-    """Decorator for endpoints that require authentication (any logged-in user)"""
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        token = None
+# Authentication
+def _user_from_request():
+    """Resolve the request's Bearer token to a user record.
 
-        # Check if token is in headers
-        auth_header = request.headers.get("Authorization")
-        if auth_header and auth_header.startswith("Bearer "):
-            token = auth_header.split(" ")[1]
+    Returns (user, None) on success or (None, error_response). Identity and
+    admin rights always come from the database, never from token claims.
+    """
+    auth_header = request.headers.get("Authorization", "")
+    if not auth_header.startswith("Bearer "):
+        return None, (jsonify({"error": "Authentication token is missing!"}), 401)
+    token = auth_header.split(" ", 1)[1]
 
-        if not token:
-            return jsonify({"error": "Authentication token is missing!"}), 401
+    try:
+        data = jwt.decode(token, app.config["JWT_SECRET_KEY"], algorithms=["HS256"])
+        user = db.users.find_one({"_id": ObjectId(data["user_id"])})
+    except jwt.ExpiredSignatureError:
+        return None, (jsonify({"error": "Token expired!"}), 401)
+    except (jwt.InvalidTokenError, KeyError, TypeError, InvalidId):
+        return None, (jsonify({"error": "Invalid token!"}), 401)
 
-        try:
-            # Decode token
-            data = jwt.decode(token, app.config["JWT_SECRET_KEY"], algorithms=["HS256"])
-            current_user = db.users.find_one({"_id": ObjectId(data["user_id"])})
-
-            if not current_user:
-                return jsonify({"error": "User not found!"}), 401
-
-        except jwt.ExpiredSignatureError:
-            return jsonify({"error": "Token expired!"}), 401
-        except jwt.InvalidTokenError:
-            return jsonify({"error": "Invalid token!"}), 401
-
-        return f(*args, **kwargs)
-
-    return decorated
+    if not user:
+        return None, (jsonify({"error": "User not found!"}), 401)
+    return user, None
 
 
 def admin_required(f):
     """Decorator for endpoints that require admin privileges"""
     @wraps(f)
     def decorated(*args, **kwargs):
-        token = None
-
-        # Check if token is in headers
-        auth_header = request.headers.get("Authorization")
-        if auth_header and auth_header.startswith("Bearer "):
-            token = auth_header.split(" ")[1]
-
-        if not token:
-            return jsonify({"error": "Authentication token is missing!"}), 401
-
-        try:
-            # Decode token
-            data = jwt.decode(token, app.config["JWT_SECRET_KEY"], algorithms=["HS256"])
-            current_user = db.users.find_one({"_id": ObjectId(data["user_id"])})
-
-            if not current_user:
-                return jsonify({"error": "User not found!"}), 401
-
-            # Check if user is admin
-            if not current_user.get("is_admin", False):
-                return jsonify({"error": "Admin privileges required!"}), 403
-
-        except jwt.ExpiredSignatureError:
-            return jsonify({"error": "Token expired!"}), 401
-        except jwt.InvalidTokenError:
-            return jsonify({"error": "Invalid token!"}), 401
-
+        user, error = _user_from_request()
+        if error:
+            return error
+        if not user.get("is_admin", False):
+            return jsonify({"error": "Admin privileges required!"}), 403
         return f(*args, **kwargs)
 
     return decorated
+
+
+def _accounts_unavailable():
+    return jsonify({
+        "error": "Accounts are unavailable: this server has no database to store them."
+    }), 503
 
 
 # Function to get default image URL based on card colors
@@ -527,27 +500,35 @@ def health_check():
 @app.route("/api/auth/register", methods=["POST"])
 def register():
     """Register a new user"""
-    data = request.get_json()
+    if not ACCOUNTS_ENABLED:
+        return _accounts_unavailable()
 
-    # Validate required fields
+    data = request.get_json(silent=True)
+
+    # Validate required fields. Strings only: a JSON object here would reach the
+    # database query as an operator (e.g. {"$ne": ""}).
     if not data or not data.get("username") or not data.get("password"):
         return jsonify({"error": "Missing username or password"}), 400
+    if not isinstance(data["username"], str) or not isinstance(data["password"], str):
+        return jsonify({"error": "Username and password must be text"}), 400
 
     # Check if username already exists
     if db.users.find_one({"username": data["username"]}):
         return jsonify({"error": "Username already exists"}), 409
 
-    # Create new user
+    # Create new user. Admin rights are never taken from the request; grant them
+    # by setting is_admin on the user record in the database.
     new_user = {
         "username": data["username"],
         "password": generate_password_hash(data["password"]),
         "email": data.get("email"),
-        "is_admin": data.get("is_admin", False),  # Default to non-admin
+        "is_admin": False,
         "created_at": datetime.utcnow(),
     }
 
-    # First user is automatically an admin
-    if db.users.count_documents({}) == 0:
+    # Local dev convenience only: on the dev server's throwaway in-memory db,
+    # the first account becomes admin so admin pages can be tested.
+    if RUNNING_DEV_SERVER and USING_JSON_FALLBACK and db.users.count_documents({}) == 0:
         new_user["is_admin"] = True
 
     user_id = db.users.insert_one(new_user).inserted_id
@@ -561,11 +542,17 @@ def register():
 @app.route("/api/auth/login", methods=["POST"])
 def login():
     """Login and get authentication token"""
-    data = request.get_json()
+    if not ACCOUNTS_ENABLED:
+        return _accounts_unavailable()
 
-    # Validate required fields
+    data = request.get_json(silent=True)
+
+    # Validate required fields. Strings only: a JSON object here would reach the
+    # database query as an operator (e.g. {"$ne": ""}).
     if not data or not data.get("username") or not data.get("password"):
         return jsonify({"error": "Missing username or password"}), 400
+    if not isinstance(data["username"], str) or not isinstance(data["password"], str):
+        return jsonify({"error": "Username and password must be text"}), 400
 
     # Check if user exists
     user = db.users.find_one({"username": data["username"]})
@@ -599,38 +586,20 @@ def login():
 @app.route("/api/auth/profile", methods=["GET"])
 def get_profile():
     """Get current user profile"""
-    token = None
-    auth_header = request.headers.get("Authorization")
+    current_user, error = _user_from_request()
+    if error:
+        return error
 
-    if auth_header and auth_header.startswith("Bearer "):
-        token = auth_header.split(" ")[1]
-
-    if not token:
-        return jsonify({"error": "Authentication token is missing!"}), 401
-
-    try:
-        # Decode token
-        data = jwt.decode(token, app.config["JWT_SECRET_KEY"], algorithms=["HS256"])
-        current_user = db.users.find_one({"_id": ObjectId(data["user_id"])})
-
-        if not current_user:
-            return jsonify({"error": "User not found!"}), 401
-
-        # Return user profile without password
-        return jsonify(
-            {
-                "id": str(current_user["_id"]),
-                "username": current_user["username"],
-                "email": current_user.get("email"),
-                "is_admin": current_user.get("is_admin", False),
-                "created_at": current_user.get("created_at"),
-            }
-        )
-
-    except jwt.ExpiredSignatureError:
-        return jsonify({"error": "Token expired!"}), 401
-    except jwt.InvalidTokenError:
-        return jsonify({"error": "Invalid token!"}), 401
+    # Return user profile without password
+    return jsonify(
+        {
+            "id": str(current_user["_id"]),
+            "username": current_user["username"],
+            "email": current_user.get("email"),
+            "is_admin": current_user.get("is_admin", False),
+            "created_at": current_user.get("created_at"),
+        }
+    )
 
 
 @app.route("/", methods=["GET"])
@@ -666,6 +635,22 @@ def index():
     )
 
 
+# Two or more colors. (`$not: {$size: 1}` would also match colorless cards.)
+MULTICOLOR_QUERY = {"colors.1": {"$exists": True}}
+
+
+def _history_recency(timestamp):
+    """Sort key for card_history timestamps, which mix two kinds: set-order ints
+    (1-6) seeded from the JSON files and datetimes written by edits. Mirrors
+    MongoDB's BSON ordering (numbers before dates), so both db paths agree that
+    a runtime edit is newer than any seeded version."""
+    if isinstance(timestamp, datetime):
+        return (1, timestamp.timestamp())
+    if isinstance(timestamp, (int, float)):
+        return (0, float(timestamp))
+    return (-1, 0.0)
+
+
 def _color_matches(card_colors, colors, color_match):
     """Python mirror of the color post-filter used in the historic-mode pipeline."""
     if not colors or not colors[0]:
@@ -676,7 +661,7 @@ def _color_matches(card_colors, colors, color_match):
         conds.append(len(cc) == 0)
         remaining = [c for c in remaining if c != "colorless"]
     if "multicolor" in remaining:
-        conds.append(len(cc) != 1)  # matches {"colors": {"$exists": True, "$not": {"$size": 1}}}
+        conds.append(len(cc) > 1)  # matches MULTICOLOR_QUERY
         remaining = [c for c in remaining if c != "multicolor"]
     if remaining:
         want = set(remaining)
@@ -691,18 +676,19 @@ def _color_matches(card_colors, colors, color_match):
     return any(conds) if len(conds) > 1 else conds[0]
 
 
-def _historic_mode_fallback(search, body_search, colors, color_match, card_type,
+def _historic_mode_fallback(name_pattern, body_search, colors, color_match, card_type,
                             custom, include_facedown, has_history, sort_by,
                             sort_dir, sets_to_include, skip, limit):
     """Historic-mode set browsing without aggregation `$lookup` (mongomock can't
     run it). Replaces each current card with its latest historical version whose
     `version_data.set` falls in `sets_to_include`, then filters to those sets so
-    a set view shows the cube as it stood then. Returns (cards, total)."""
+    a set view shows the cube as it stood then. `name_pattern` is an
+    already-escaped regex. Returns (cards, total)."""
     q = {}
     if not include_facedown:
         q["facedown"] = {"$ne": True}
-    if search:
-        q["name"] = {"$regex": escape_regex_pattern(search), "$options": "i"}
+    if name_pattern:
+        q["name"] = {"$regex": name_pattern, "$options": "i"}
     if body_search:
         q["$or"] = [
             {"name": {"$regex": escape_regex_pattern(body_search), "$options": "i"}},
@@ -718,8 +704,8 @@ def _historic_mode_fallback(search, body_search, colors, color_match, card_type,
     # Latest history entry per card within the included sets.
     latest = {}
     for h in db.card_history.find({"version_data.set": {"$in": sets_to_include}}):
-        cid, ts = h.get("card_id"), h.get("timestamp", 0)
-        if cid not in latest or ts >= latest[cid].get("timestamp", 0):
+        cid, recency = h.get("card_id"), _history_recency(h.get("timestamp"))
+        if cid not in latest or recency >= _history_recency(latest[cid].get("timestamp")):
             latest[cid] = h
 
     results = []
@@ -775,39 +761,56 @@ def get_cards():
     sort_by = request.args.get("sort_by", "name")
     sort_dir = request.args.get("sort_dir", "asc")
     historic_mode = request.args.get("historic_mode", "").lower() == "true"
-    
-    # Optimize for single card lookups (common case for card detail pages)
-    if search and search.startswith('"') and search.endswith('"') and limit <= 10:
-        # This is likely a single card lookup, use caching
-        card_name = search[1:-1]  # Remove quotes
-        return get_cached_card(card_name, lambda: get_cards_internal(
-            search, body_search, colors, color_match, exclude_colorless,
+
+    # A search wrapped in double quotes is an exact (case-insensitive) name match.
+    # An empty name ("") is not: it would match no filter and return every card.
+    quoted = len(search) >= 2 and search.startswith('"') and search.endswith('"')
+    exact_name = quoted and bool(search[1:-1].strip())
+    if exact_name:
+        search = search[1:-1]
+
+    def run_query():
+        return get_cards_internal(
+            search, exact_name, body_search, colors, color_match, exclude_colorless,
             card_type, card_set, custom, facedown, include_facedown, has_history,
             page, limit, sort_by, sort_dir, historic_mode
-        ))
-    
-    # For other queries, use the internal function directly
-    return get_cards_internal(
-        search, body_search, colors, color_match, exclude_colorless,
-        card_type, card_set, custom, facedown, include_facedown, has_history,
-        page, limit, sort_by, sort_dir, historic_mode
-    )
+        )
 
-def get_cards_internal(search, body_search, colors, color_match, exclude_colorless,
+    # Exact-name lookups with a small limit are card detail pages: cache them.
+    # The key is built from the parsed parameters only, so made-up extra query
+    # parameters can't create new cache entries. (limit 0 means "no limit".)
+    if exact_name and 1 <= limit <= 10:
+        cache_key = "cards:" + json.dumps([
+            search.lower(), body_search, colors, color_match, exclude_colorless,
+            card_type, card_set, custom, facedown, include_facedown, has_history,
+            page, limit, sort_by, sort_dir, historic_mode,
+        ])
+        return jsonify(get_cached_card(cache_key, run_query))
+
+    return jsonify(run_query())
+
+def get_cards_internal(search, exact_name, body_search, colors, color_match, exclude_colorless,
                       card_type, card_set, custom, facedown, include_facedown, has_history,
                       page, limit, sort_by, sort_dir, historic_mode):
-    """Internal function for getting cards with all the logic"""
+    """Run a card query and return {"cards": [...], "total": n}."""
 
     query = {}
     cards_to_include = set()
+
+    # The color block below narrows `colors`; the historic paths need the original.
+    requested_colors = list(colors)
+
+    name_pattern = None
+    if search:
+        name_pattern = f"^{re.escape(search)}$" if exact_name else escape_regex_pattern(search)
 
     # Basic filter for facedown cards - exclude them unless include_facedown is true
     if not include_facedown:
         query["facedown"] = {"$ne": True}
 
     # Add name search if provided
-    if search:
-        query["name"] = {"$regex": escape_regex_pattern(search), "$options": "i"}
+    if name_pattern:
+        query["name"] = {"$regex": name_pattern, "$options": "i"}
 
     # Add body text search if provided
     if body_search:
@@ -842,8 +845,7 @@ def get_cards_internal(search, body_search, colors, color_match, exclude_colorle
             colors = [c for c in colors if c != "colorless"]
 
         if "multicolor" in colors:
-            # Multicolor means the colors array has more than one color
-            color_query_conditions.append({"colors": {"$exists": True, "$not": {"$size": 1}}})
+            color_query_conditions.append(MULTICOLOR_QUERY)
             # Remove 'multicolor' from the colors array to avoid confusion
             colors = [c for c in colors if c != "multicolor"]
 
@@ -993,7 +995,7 @@ def get_cards_internal(search, body_search, colors, color_match, exclude_colorle
     if historic_mode and card_set and USING_JSON_FALLBACK:
         # mongomock can't run the aggregation `$lookup` below, so do it in Python.
         cards, total = _historic_mode_fallback(
-            search, body_search, colors, color_match, card_type, custom,
+            name_pattern, body_search, requested_colors, color_match, card_type, custom,
             include_facedown, has_history, sort_by, sort_dir,
             sets_to_include, skip, limit,
         )
@@ -1007,8 +1009,8 @@ def get_cards_internal(search, body_search, colors, color_match, exclude_colorle
         match_stage = {}
         if not include_facedown:
             match_stage["facedown"] = {"$ne": True}
-        if search:
-            match_stage["name"] = {"$regex": escape_regex_pattern(search), "$options": "i"}
+        if name_pattern:
+            match_stage["name"] = {"$regex": name_pattern, "$options": "i"}
         if body_search:
             match_stage["$or"] = [
                 {"name": {"$regex": escape_regex_pattern(body_search), "$options": "i"}},
@@ -1056,11 +1058,16 @@ def get_cards_internal(search, body_search, colors, color_match, exclude_colorle
                 "as": "history"
             }},
             
-            # Replace card data with historical version if available
+            # Replace card data with its historical version only when the
+            # current card is from a later set than the viewed range (so it
+            # didn't exist yet). Same rule as _historic_mode_fallback.
             {"$addFields": {
                 "final_data": {
                     "$cond": {
-                        "if": {"$gt": [{"$size": "$history"}, 0]},
+                        "if": {"$and": [
+                            {"$gt": [{"$size": "$history"}, 0]},
+                            {"$not": [{"$in": [{"$ifNull": ["$set", None]}, sets_to_include]}]},
+                        ]},
                         "then": {"$mergeObjects": [
                             {"$arrayElemAt": ["$history.version_data", 0]},
                             {"id": "$card_id_str", "historical_version": True}
@@ -1083,26 +1090,27 @@ def get_cards_internal(search, body_search, colors, color_match, exclude_colorle
             post_filters["set"] = {"$in": sets_to_include}
             
         # Apply color filters
-        if colors and colors[0]:
+        hist_colors = list(requested_colors)
+        if hist_colors and hist_colors[0]:
             color_conditions = []
-            
-            if "colorless" in colors:
+
+            if "colorless" in hist_colors:
                 color_conditions.append({"colors": {"$size": 0}})
-                colors = [c for c in colors if c != "colorless"]
-                
-            if "multicolor" in colors:
-                color_conditions.append({"colors": {"$exists": True, "$not": {"$size": 1}}})
-                colors = [c for c in colors if c != "multicolor"]
-                
-            if colors:
+                hist_colors = [c for c in hist_colors if c != "colorless"]
+
+            if "multicolor" in hist_colors:
+                color_conditions.append(MULTICOLOR_QUERY)
+                hist_colors = [c for c in hist_colors if c != "multicolor"]
+
+            if hist_colors:
                 if color_match == "exact":
-                    color_conditions.append({"colors": {"$all": colors, "$size": len(colors)}})
+                    color_conditions.append({"colors": {"$all": hist_colors, "$size": len(hist_colors)}})
                 elif color_match == "includes":
-                    color_conditions.append({"colors": {"$all": colors}})
+                    color_conditions.append({"colors": {"$all": hist_colors}})
                 elif color_match == "at-most":
-                    color_conditions.append({"colors": {"$not": {"$elemMatch": {"$nin": colors}}}})
+                    color_conditions.append({"colors": {"$not": {"$elemMatch": {"$nin": hist_colors}}}})
                 else:
-                    color_conditions.append({"colors": {"$all": colors}})
+                    color_conditions.append({"colors": {"$all": hist_colors}})
                     
             if color_conditions:
                 if len(color_conditions) > 1:
@@ -1227,10 +1235,10 @@ def get_cards_internal(search, body_search, colors, color_match, exclude_colorle
             card["id"] = str(card.pop("_id"))
     
     # Return the cards with pagination info
-    return jsonify({
+    return {
         "cards": cards,
         "total": total
-    })
+    }
 
 
 @app.route("/api/cards/<card_id>", methods=["GET"])
@@ -1271,7 +1279,7 @@ def get_card(card_id):
                 return None
 
         # Use cached lookup or execute query
-        card = get_cached_card(card_id, query_card)
+        card = get_cached_card(f"card:{card_id.lower()}", query_card)
 
         if card:
             return jsonify(card)
@@ -1459,7 +1467,7 @@ def get_random_archetype_cards():
         return jsonify({"error": str(e)}), 500
 
 
-@app.route("/api/tokens", methods=["GET"]) # This is the first /api/tokens GET route
+@app.route("/api/tokens", methods=["GET"])
 def get_tokens():
     """Get all tokens with optional filtering"""
     # Get query parameters
@@ -1490,13 +1498,9 @@ def get_tokens():
 
         # Use $or to match either field
         if "name" in query:
-            # If we already have a name filter, combine it with both queries
-            query = {
-                "$or": [
-                    {"$and": [{"name": query["name"]}, {"text": text_query["text"]}]},
-                    {"name": name_query["name"]},
-                ]
-            }
+            # Keep the name filter and require the body term in name or text
+            # (same as /api/cards).
+            query = {"$and": [{"name": query["name"]}, {"$or": [name_query, text_query]}]}
         else:
             # Otherwise just search in either field
             query["$or"] = [name_query, text_query]
@@ -1512,8 +1516,7 @@ def get_tokens():
             colors = [c for c in colors if c != "colorless"]
 
         if "multicolor" in colors:
-            # Multicolor means the colors array has more than one color
-            color_query_conditions.append({"colors": {"$exists": True, "$not": {"$size": 1}}})
+            color_query_conditions.append(MULTICOLOR_QUERY)
             # Remove 'multicolor' from the colors array to avoid confusion
             colors = [c for c in colors if c != "multicolor"]
 
@@ -1579,20 +1582,6 @@ def get_tokens():
         token["id"] = str(token.pop("_id"))
 
     return jsonify({"tokens": tokens, "total": total})
-
-
-@app.route("/api/tokens", methods=["GET"]) # This is the second /api/tokens GET route
-def get_token_by_query():
-    """Get a single token by name using query parameter"""
-    try:
-        token_name = request.args.get("name")
-        if not token_name:
-            return jsonify({"error": "Token name not provided in query parameter"}), 400
-
-        return get_token_by_name(token_name)
-    except Exception as e:
-        logging.error(f"Error fetching token by query: {str(e)}")
-        return jsonify({"error": str(e)}), 500
 
 
 @app.route("/api/token", methods=["GET"])
@@ -2027,72 +2016,152 @@ def get_chatgpt_cards():
         return jsonify({"error": str(e)}), 500
 
 
+# Seconds to wait for an AI provider before giving up (keeps a hung upstream
+# from tying up a gunicorn worker).
+AI_REQUEST_TIMEOUT = 60
+AI_ERROR_MESSAGE = "The AI service request failed. Please try again later."
+
+
+def _log_ai_error(provider, err):
+    """Log an AI provider failure server-side. Keys travel in headers, never in
+    URLs, so the exception text is safe to log; it is never sent to clients."""
+    body = getattr(getattr(err, "response", None), "text", "")
+    logging.error(f"{provider} API request failed: {err} {body}")
+
+
+def _find_card_by_id(card_id):
+    """Find a card by its string _id, then by ObjectId."""
+    card = db.cards.find_one({"_id": card_id})
+    if not card:
+        try:
+            card = db.cards.find_one({"_id": ObjectId(card_id)})
+        except (InvalidId, TypeError):
+            card = None
+    return card
+
+
+def _archetype_analysis_prompt(card):
+    """Prompt asking which cube archetypes fit `card` (built server-side so the
+    endpoint can't be used for arbitrary prompts)."""
+    archetypes = list(db.archetypes.find()) or ARCHETYPES
+    archetype_lines = "\n".join(
+        f"{a.get('name', '')} ({'/'.join(a.get('colors', []))}): {a.get('description', '')}"
+        for a in archetypes
+    )
+
+    description = f"{card.get('name', '')} - {card.get('type', '')}"
+    if card.get("manaCost"):
+        description += f" - Mana Cost: {card['manaCost']}"
+    if card.get("power") and card.get("toughness"):
+        description += f" ({card['power']}/{card['toughness']})"
+    if card.get("colors"):
+        description += f" - Colors: {'/'.join(card['colors'])}"
+    if card.get("text"):
+        description += f"\nCard Text: {card['text']}"
+
+    return (
+        "You are an expert Magic: The Gathering card analyst. Based on the following card "
+        "description, determine which archetype(s) from our custom cube would be the best fit "
+        "for this card. Explain why the card fits into these archetypes and how it could be "
+        "used strategically. Be specific and detailed in your analysis.\n\n"
+        f'Card: "{description}"\n\n'
+        f"Available archetypes in our cube:\n{archetype_lines}\n\n"
+        "Provide your analysis in a concise format with clear recommendations."
+    )
+
+
+# Answers to the public card tasks, keyed by (task, card id, prompt). Per worker,
+# oldest entry dropped first.
+_card_ai_cache = {}
+_CARD_AI_CACHE_MAX = 2000
+
+
 @app.route("/api/chatgpt/response", methods=["POST"])
 def get_chatgpt_response():
-    """Get a response from OpenAI's ChatGPT API for a given prompt"""
-    try:
-        data = request.get_json()
+    """Get a ChatGPT response about a card.
 
-        if not data or "prompt" not in data:
-            return jsonify({"error": "No prompt provided"}), 400
+    Public requests name a card and a task; the server builds the prompt, so the
+    OpenAI key can't be used as a free general-purpose proxy:
+      {"card_id": ..., "task": "card_prompt"}        -> the card's own `prompt`
+      {"card_id": ..., "task": "archetype_analysis"} -> which archetypes fit it
+    A free-form {"prompt": ...} is admin-only.
+    """
+    data = request.get_json(silent=True) or {}
+    task = data.get("task")
+    cache_key = None
 
+    if task in ("card_prompt", "archetype_analysis"):
+        card = _find_card_by_id(str(data.get("card_id", "")))
+        if not card:
+            return jsonify({"error": "Card not found"}), 404
+        if task == "card_prompt":
+            prompt = card.get("prompt")
+            if not prompt:
+                return jsonify({"error": "This card has no ChatGPT prompt"}), 400
+        else:
+            prompt = _archetype_analysis_prompt(card)
+        # Public requests are answered once per card and prompt, so repeating a
+        # request can't be used to run up the OpenAI bill.
+        cache_key = (task, str(card.get("_id", card.get("id"))), prompt)
+        cached = _card_ai_cache.get(cache_key)
+        if cached:
+            return jsonify(cached)
+    elif data.get("prompt"):
+        user, error = _user_from_request()
+        if error:
+            return error
+        if not user.get("is_admin", False):
+            return jsonify({"error": "Admin privileges required!"}), 403
         prompt = data["prompt"]
+    else:
+        return jsonify({"error": "No prompt provided"}), 400
 
-        # Get API key from environment variables
-        api_key = os.getenv("OPENAI_API_KEY")
-        if not api_key:
-            return jsonify({"error": "OpenAI API key not configured"}), 500
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        return jsonify({"error": "OpenAI API key not configured"}), 500
 
-        # Call OpenAI ChatGPT API
-        url = "https://api.openai.com/v1/chat/completions"
-        headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
-        }
-
-        payload = {
-            "model": "gpt-4o-mini",
-            "messages": [{"role": "user", "content": prompt}],
-            "max_tokens": 1000,
-            "temperature": 0.7,
-        }
-
-        response = requests.post(url, headers=headers, json=payload)
+    try:
+        response = requests.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+            },
+            json={
+                "model": "gpt-4o-mini",
+                "messages": [{"role": "user", "content": prompt}],
+                "max_tokens": 1000,
+                "temperature": 0.7,
+            },
+            timeout=AI_REQUEST_TIMEOUT,
+        )
         response.raise_for_status()
+        result = response.json()
+    except (requests.exceptions.RequestException, ValueError) as e:
+        _log_ai_error("OpenAI", e)
+        return jsonify({"error": AI_ERROR_MESSAGE}), 502
 
-        data = response.json()
+    # Extract the text from the response
+    chatgpt_response = "Error: Could not parse ChatGPT response."
+    if result.get("choices"):
+        choice = result["choices"][0]
+        if choice.get("message") and choice["message"].get("content"):
+            chatgpt_response = choice["message"]["content"]
 
-        # Extract the text from the response
-        chatgpt_response = "Error: Could not parse ChatGPT response."
-        if data.get("choices") and len(data["choices"]) > 0:
-            choice = data["choices"][0]
-            if choice.get("message") and choice["message"].get("content"):
-                chatgpt_response = choice["message"]["content"]
-
-        result = {
-            "response": chatgpt_response,
-            "timestamp": datetime.now().isoformat()
-        }
-
-        return jsonify(result)
-    except requests.exceptions.HTTPError as http_err:
-        logging.error(f"OpenAI API HTTP error: {http_err} - Response: {http_err.response.text}")
-        return jsonify(
-            {
-                "error": f"OpenAI API error: {http_err.response.status_code}",
-                "details": http_err.response.text,
-            }
-        ), 500
-    except Exception as e:
-        logging.error(f"Error fetching ChatGPT response: {str(e)}")
-        return jsonify({"error": str(e)}), 500
+    payload = {"response": chatgpt_response, "timestamp": datetime.now().isoformat()}
+    if cache_key and result.get("choices"):
+        if len(_card_ai_cache) >= _CARD_AI_CACHE_MAX:
+            _card_ai_cache.pop(next(iter(_card_ai_cache)))
+        _card_ai_cache[cache_key] = payload
+    return jsonify(payload)
 
 
 @app.route("/api/gemini/response", methods=["POST"])
+@admin_required
 def get_gemini_response():
-    """Get a response from Google's Gemini API for a given prompt"""
+    """Get a response from Google's Gemini API for a given prompt (admin only)"""
     try:
-        data = request.get_json()
+        data = request.get_json(silent=True)
 
         if not data or "prompt" not in data:
             return jsonify({"error": "No prompt provided"}), 400
@@ -2104,16 +2173,17 @@ def get_gemini_response():
         if not api_key:
             return jsonify({"error": "Gemini API key not configured"}), 500
 
-        # Call Gemini API
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+        # Call Gemini API. The key goes in a header: a URL can end up in
+        # exception messages and logs.
+        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
 
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
 
         payload = {"contents": [{"parts": [{"text": prompt}]}]}
 
-        response = requests.post(url, headers=headers, json=payload)
+        response = requests.post(url, headers=headers, json=payload, timeout=AI_REQUEST_TIMEOUT)
         response.raise_for_status() # Will raise an HTTPError if the HTTP request returned an unsuccessful status code
-        
+
         data = response.json()
 
         # Extract the text from the response
@@ -2128,89 +2198,179 @@ def get_gemini_response():
         result = {"response": gemini_response, "timestamp": datetime.now().isoformat()}
 
         return jsonify(result)
-    except requests.exceptions.HTTPError as http_err:
-        logging.error(f"Gemini API HTTP error: {http_err} - Response: {http_err.response.text}")
-        return jsonify({"error": f"Gemini API error: {http_err.response.status_code}", "details": http_err.response.text}), 500
     except Exception as e:
-        logging.error(f"Error fetching Gemini response: {str(e)}")
-        return jsonify({"error": str(e)}), 500
+        _log_ai_error("Gemini", e)
+        return jsonify({"error": AI_ERROR_MESSAGE}), 502
+
+
+IMAGE_PROXY_MAX_BYTES = 20 * 1024 * 1024
+IMAGE_PROXY_MAX_REDIRECTS = 5
+IMAGE_PROXY_TIMEOUT = 15  # seconds
+
+# Response headers for everything the proxy returns. The CSP and nosniff stop a
+# proxied file from ever running as a page on this origin.
+_IMAGE_PROXY_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+}
+
+
+def _sniff_image_type(data):
+    """Return the MIME type of a raster image from its first bytes, else None.
+
+    Image hosts often send application/octet-stream (GitHub release assets do),
+    so the file signature, not the upstream Content-Type, decides what we serve.
+    SVG is deliberately not accepted: it can carry script.
+    """
+    if data.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if data.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return "image/gif"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    if data[4:12] in (b"ftypavif", b"ftypavis"):
+        return "image/avif"
+    if data.startswith(b"BM"):
+        return "image/bmp"
+    return None
+
+
+def _public_addresses(hostname):
+    """The addresses `hostname` resolves to, or None unless every one of them is
+    on the public internet (blocks localhost, private networks, link-local cloud
+    metadata)."""
+    try:
+        infos = socket.getaddrinfo(hostname, None)
+    except (socket.gaierror, UnicodeError):
+        return None
+    addresses = []
+    for info in infos:
+        try:
+            ip = ipaddress.ip_address(info[4][0].split("%", 1)[0])
+        except ValueError:
+            return None
+        if not ip.is_global:
+            return None
+        addresses.append(str(ip))
+    return addresses or None
+
+
+class _PinnedTLSAdapter(HTTPAdapter):
+    """Connects to an already-checked IP address while TLS still uses the real
+    host name for SNI and certificate verification."""
+
+    def __init__(self, hostname, **kwargs):
+        self._hostname = hostname  # set first: HTTPAdapter.__init__ builds the pool
+        super().__init__(**kwargs)
+
+    def init_poolmanager(self, *args, **kwargs):
+        kwargs["server_hostname"] = self._hostname
+        kwargs["assert_hostname"] = self._hostname
+        super().init_poolmanager(*args, **kwargs)
+
+
+def _fetch_public_image(url):
+    """Fetch a raster image from a public http(s) URL.
+
+    Redirects are followed by hand so every hop is re-checked. Returns
+    (bytes, mime_type), or None if the URL or the response isn't allowed.
+    """
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+        "Accept": "image/webp,image/apng,image/*,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://scryfall.com/",
+    }
+    for _ in range(IMAGE_PROXY_MAX_REDIRECTS + 1):
+        parsed = urlparse(url)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            return None
+        addresses = _public_addresses(parsed.hostname)
+        if not addresses:
+            logging.warning(f"Image proxy refused non-public host: {parsed.hostname}")
+            return None
+
+        # Connect to the address that was just checked, not to the name: a second
+        # DNS lookup at connect time could return a private address (DNS rebinding).
+        def bracket(host):
+            return f"[{host}]" if ":" in host else host
+        port = f":{parsed.port}" if parsed.port else ""
+        pinned_url = parsed._replace(netloc=bracket(addresses[0]) + port).geturl()
+        host_header = bracket(parsed.hostname) + port
+
+        session = requests.Session()
+        session.trust_env = False  # an environment proxy would connect by name
+        if parsed.scheme == "https":
+            session.mount("https://", _PinnedTLSAdapter(parsed.hostname))
+        with session, session.get(
+            pinned_url, headers={**headers, "Host": host_header},
+            timeout=IMAGE_PROXY_TIMEOUT, stream=True, allow_redirects=False,
+        ) as response:
+            if response.is_redirect:
+                location = response.headers.get("Location")
+                if not location:
+                    return None
+                url = urljoin(url, location)  # relative to the real URL, not the pinned one
+                continue
+            if response.status_code != 200:
+                return None
+
+            declared = response.headers.get("Content-Length")
+            if declared and declared.isdigit() and int(declared) > IMAGE_PROXY_MAX_BYTES:
+                return None
+            body = bytearray()
+            for chunk in response.iter_content(chunk_size=64 * 1024):
+                body.extend(chunk)
+                if len(body) > IMAGE_PROXY_MAX_BYTES:
+                    return None
+
+        mime_type = _sniff_image_type(bytes(body[:16]))
+        return (bytes(body), mime_type) if mime_type else None
+    return None
+
+
+def _image_proxy_placeholder(text, max_age):
+    svg = f"""
+    <svg xmlns="http://www.w3.org/2000/svg" width="265" height="370" viewBox="0 0 265 370">
+        <rect width="265" height="370" fill="#eee"/>
+        <text x="50%" y="50%" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#888">
+            {text}
+        </text>
+    </svg>
+    """
+    return Response(
+        svg,
+        content_type="image/svg+xml",
+        headers={**_IMAGE_PROXY_HEADERS, "Cache-Control": f"public, max-age={max_age}"},
+    )
 
 
 @app.route("/api/image-proxy", methods=["GET"])
 def image_proxy():
-    """Proxy for images to avoid CORS issues"""
+    """Proxy public images to avoid CORS issues (used for canvas exports)."""
+    image_url = request.args.get("url")
+    if not image_url:
+        return jsonify({"error": "No URL provided"}), 400
+
     try:
-        # Get the image URL from the query parameter
-        image_url = request.args.get("url")
-        if not image_url:
-            return jsonify({"error": "No URL provided"}), 400
+        result = _fetch_public_image(image_url)
+    except (requests.exceptions.RequestException, ValueError) as e:
+        # ValueError: a malformed URL or redirect target (bad host, bad port)
+        logging.error(f"Error proxying image: {e}")
+        return _image_proxy_placeholder("Error Loading Image", 3600)
 
-        # Add headers to avoid rate limiting and mimic a browser
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
-            "Accept": "image/webp,image/apng,image/*,*/*;q=0.8",
-            "Accept-Language": "en-US,en;q=0.9",
-            "Referer": "https://scryfall.com/", # Example referer
-        }
+    if not result:
+        return _image_proxy_placeholder("Image Not Available", 3600)
 
-        # Make a request to the image URL with a longer timeout
-        response = requests.get(
-            image_url, stream=True, headers=headers, timeout=15, verify=True # verify=True is default, good practice
-        )
-
-        # Check if the request was successful
-        if response.status_code != 200:
-            # Return a placeholder image instead of an error
-            placeholder_svg = """
-            <svg xmlns="http://www.w3.org/2000/svg" width="265" height="370" viewBox="0 0 265 370">
-                <rect width="265" height="370" fill="#eee"/>
-                <text x="50%" y="50%" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#888">
-                    Image Not Available
-                </text>
-            </svg>
-            """
-            return Response(
-                placeholder_svg,
-                content_type="image/svg+xml",
-                headers={
-                    "Access-Control-Allow-Origin": "*",
-                    "Access-Control-Allow-Credentials": "true",
-                    "Cache-Control": "public, max-age=86400", # Cache for 1 day
-                },
-            )
-
-        # Get the content type from the response
-        content_type = response.headers.get("Content-Type", "image/jpeg")
-        # Return the image with the correct content type
-        return Response(
-            response.content, # Use response.content for non-streamed complete data or iterate response.iter_content for stream=True
-            content_type=content_type,
-            headers={
-                "Access-Control-Allow-Origin": "*",
-                "Access-Control-Allow-Credentials": "true",
-                "Cache-Control": "public, max-age=86400", # Cache for 1 day
-            },
-        )
-    except Exception as e:
-        logging.error(f"Error proxying image: {str(e)}")
-        # Return a placeholder image instead of an error
-        placeholder_svg = """
-        <svg xmlns="http://www.w3.org/2000/svg" width="265" height="370" viewBox="0 0 265 370">
-            <rect width="265" height="370" fill="#eee"/>
-            <text x="50%" y="50%" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#888">
-                Error Loading Image
-            </text>
-        </svg>
-        """
-        return Response(
-            placeholder_svg,
-            content_type="image/svg+xml",
-            headers={
-                "Access-Control-Allow-Origin": "*",
-                "Access-Control-Allow-Credentials": "true",
-                "Cache-Control": "public, max-age=86400", # Cache placeholder too
-            },
-        )
+    body, mime_type = result
+    return Response(
+        body,
+        content_type=mime_type,
+        headers={**_IMAGE_PROXY_HEADERS, "Cache-Control": "public, max-age=86400"},
+    )
 
 
 @app.route("/api/random-pack", methods=["GET"])
@@ -2348,6 +2508,7 @@ def add_card():
 
         # Insert into database
         db.cards.insert_one(card)
+        card_cache.clear()  # a cached "not found" for this name is now wrong
 
         # Return the created card with properly serialized ID
         card_id_str = str(card["_id"]) # Use a different variable name
@@ -2421,6 +2582,10 @@ def update_card(card_id):
             "relatedFace": data.get("relatedFace"),
         }
 
+        # Nothing to do if every field already matches: don't write a history row.
+        if all(existing_card.get(k) == v for k, v in update_data.items()):
+            return jsonify({"warning": "No changes were made to the card", "card_id": card_id}), 200
+
         # Check for noHistory param in query string
         no_history = request.args.get('noHistory') == '1'
 
@@ -2440,6 +2605,8 @@ def update_card(card_id):
             {"_id": existing_card_obj_id},
             {"$set": update_data},
         )
+        # Cached entries are keyed by id, old name and search params; drop them all.
+        card_cache.clear()
 
         if result.modified_count == 0:
             return jsonify({"warning": "No changes were made to the card", "card_id": card_id}), 200
@@ -2447,9 +2614,6 @@ def update_card(card_id):
         updated_card = db.cards.find_one({"_id": existing_card_obj_id})
         if updated_card:
             updated_card["id"] = str(updated_card.pop("_id"))
-            cache_key = f"card_{updated_card['name'].lower()}"
-            if cache_key in card_cache:
-                del card_cache[cache_key]
             return jsonify(updated_card), 200
         else:
             logging.error(f"Card ID: {card_id} not found after update, despite modification count > 0.")
@@ -2462,39 +2626,26 @@ def update_card(card_id):
 # Comments API
 @app.route("/api/comments/card/<card_id>", methods=["GET"])
 def get_card_comments(card_id):
-    """Get all comments for a specific card"""
-    try:
-        # Use caching for comments
-        cache_key = f"comments_{card_id}"
-        return get_cached_or_query(cache_key, lambda: get_card_comments_internal(card_id))
-    except Exception as e:
-        logging.error(f"Error fetching comments for card ID {card_id}: {str(e)}")
-        return jsonify({"error": str(e)}), 500
+    """Get all comments for a specific card.
 
-def get_card_comments_internal(card_id):
-    """Internal function for getting card comments"""
+    Not cached: an indexed query is cheap, and a per-worker cache served
+    stale comments after every add or delete.
+    """
     try:
-        # Get comments for the card
-        comments = list(db.comments.find({"cardId": card_id}).sort("createdAt", -1))
-        
-        if not comments:
-            return jsonify([]), 200
-            
-        # Format the comments for the response
-        formatted_comments = []
-        for comment in comments:
-            formatted_comments.append({
+        comments = db.comments.find({"cardId": card_id}).sort("createdAt", -1)
+        return jsonify([
+            {
                 "id": str(comment["_id"]),
                 "cardId": comment["cardId"],
                 "userId": comment.get("userId", "guest"),
                 "username": comment.get("username", "Guest"),
                 "content": comment["content"],
                 "createdAt": comment.get("createdAt", datetime.utcnow().isoformat()) # Default if missing
-            })
-            
-        return jsonify(formatted_comments), 200
+            }
+            for comment in comments
+        ]), 200
     except Exception as e:
-        logging.error(f"Error in get_card_comments_internal for card ID {card_id}: {str(e)}")
+        logging.error(f"Error fetching comments for card ID {card_id}: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 @app.route("/api/comments/card/<card_id>", methods=["POST"])
@@ -2508,28 +2659,13 @@ def add_authenticated_comment(card_id):
             # logging.info(f"Attempted to add comment for card {card_id} with no content.")
             return jsonify({"error": "Comment content is required"}), 400
             
-        # Verify authentication
-        token = None
-        auth_header = request.headers.get("Authorization")
-        
-        if not auth_header or not auth_header.startswith("Bearer "):
-            # logging.info(f"Missing auth token for adding comment to card {card_id}.")
-            return jsonify({"error": "Authentication token is missing"}), 401
-            
-        token = auth_header.split(" ")[1]
-        
-        try:
-            # Decode token
-            decoded = jwt.decode(token, app.config["JWT_SECRET_KEY"], algorithms=["HS256"])
-            user_id = decoded["user_id"]
-            username = decoded["username"]
-        except jwt.ExpiredSignatureError:
-            # logging.info(f"Expired token for adding comment to card {card_id}.")
-            return jsonify({"error": "Token expired"}), 401
-        except jwt.InvalidTokenError:
-            # logging.info(f"Invalid token for adding comment to card {card_id}.")
-            return jsonify({"error": "Invalid token"}), 401
-            
+        # Verify authentication; the username comes from the database, not the token
+        user, error = _user_from_request()
+        if error:
+            return error
+        user_id = str(user["_id"])
+        username = user["username"]
+
         # Create the comment
         new_comment = {
             "cardId": card_id,
@@ -2606,28 +2742,13 @@ def add_guest_comment(card_id):
 def delete_comment(comment_id):
     """Delete a comment (only for comment owner or admin)"""
     try:
-        # Verify authentication
-        token = None
-        auth_header = request.headers.get("Authorization")
-        
-        if not auth_header or not auth_header.startswith("Bearer "):
-            # logging.info(f"Missing auth token for deleting comment {comment_id}.")
-            return jsonify({"error": "Authentication token is missing"}), 401
-            
-        token = auth_header.split(" ")[1]
-        
-        try:
-            # Decode token
-            decoded = jwt.decode(token, app.config["JWT_SECRET_KEY"], algorithms=["HS256"])
-            user_id = decoded["user_id"]
-            is_admin = decoded.get("is_admin", False)
-        except jwt.ExpiredSignatureError:
-            # logging.info(f"Expired token for deleting comment {comment_id}.")
-            return jsonify({"error": "Token expired"}), 401
-        except jwt.InvalidTokenError:
-            # logging.info(f"Invalid token for deleting comment {comment_id}.")
-            return jsonify({"error": "Invalid token"}), 401
-            
+        # Verify authentication; admin rights come from the database, not the token
+        user, error = _user_from_request()
+        if error:
+            return error
+        user_id = str(user["_id"])
+        is_admin = user.get("is_admin", False)
+
         # Find the comment
         comment_obj_id = None
         try:
@@ -2659,17 +2780,11 @@ def delete_comment(comment_id):
 # Card History API
 @app.route("/api/cards/<card_id>/history", methods=["GET"])
 def get_card_history(card_id):
-    """Get the history of a card's iterations"""
-    try:
-        # Use caching for history (shorter TTL since history changes less frequently)
-        cache_key = f"history_{card_id}_{request.args.get('page', 1)}_{request.args.get('limit', 10)}"
-        return get_cached_or_query(cache_key, lambda: get_card_history_internal(card_id))
-    except Exception as e:
-        logging.error(f"Error fetching history for card ID {card_id}: {str(e)}")
-        return jsonify({"error": str(e)}), 500
+    """Get the history of a card's iterations.
 
-def get_card_history_internal(card_id):
-    """Internal function for getting card history"""
+    Not cached: a per-worker cache kept showing deleted or missing entries
+    after every history write.
+    """
     try:
         # Get pagination parameters
         page = int(request.args.get('page', 1))
@@ -2701,7 +2816,7 @@ def get_card_history_internal(card_id):
             "limit": limit
         })
     except Exception as e:
-        logging.error(f"Error in get_card_history_internal for card ID {card_id}: {str(e)}")
+        logging.error(f"Error fetching history for card ID {card_id}: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 @app.route("/api/cards/<card_id>/history", methods=["POST"])
@@ -2773,9 +2888,9 @@ def add_card_history(card_id):
         return jsonify({"error": str(e)}), 500
 
 @app.route("/api/cards/<card_id>/history/<history_entry_id>", methods=["DELETE"])
-@token_required
+@admin_required
 def delete_card_history_entry(card_id, history_entry_id):
-    """Delete a specific history entry for a card (requires authentication)"""
+    """Delete a specific history entry for a card (admin only)"""
     try:
         # Verify the card exists
         card = None
@@ -2822,11 +2937,6 @@ def delete_card_history_entry(card_id, history_entry_id):
             logging.warning(f"History entry {history_entry_id} not found for card {card_id}")
             return jsonify({"error": "History entry not found"}), 404
 
-        # Clear cache for this card's history
-        # Note: Cache clearing not needed as we don't have a persistent cache for history entries
-        # cache_key_pattern = f"history_{card_id}_*"
-        # clear_cache_pattern(cache_key_pattern)
-
         logging.info(f"History entry {history_entry_id} deleted successfully for card {card_id}")
         return jsonify({
             "message": "History entry deleted successfully",
@@ -2850,11 +2960,7 @@ def build_deck(card_pool, draft_id=None, bot_id=None):
     """
     if len(card_pool) != 45:
         raise ValueError(f"Expected 45 cards in pool, got {len(card_pool)}")
-    
-    # Set deterministic seed for reproducible results
-    seed_value = hash(f"{draft_id}_{bot_id}_{len(card_pool)}") % (2**32)
-    random.seed(seed_value)
-    
+
     # Separate lands and non-lands
     lands = [card for card in card_pool if is_land(card)]
     non_lands = [card for card in card_pool if not is_land(card)]
@@ -3096,9 +3202,102 @@ def show_decks():
 def health():
     return jsonify({"status": "healthy"}), 200
 
+# Prompt shared by the card-image analyzers (ChatGPT and Gemini).
+CARD_IMAGE_EXTRACTION_PROMPT = (
+    "You are an expert at extracting Magic: The Gathering card data from images. "
+    "Given the following card image, extract all relevant card information and return it as a JSON object with fields: "
+    "name, manaCost, type, rarity, text, power, toughness, loyalty, colors, flavorText, artist, set, imageUrl, archetypes. "
+    "For colors, use the standard Magic: The Gathering color codes: W (White), U (Blue), B (Black), R (Red), G (Green). "
+    "Return colors as an array of these single-letter codes (e.g., ['W', 'U'] for Azorius). "
+    "For archetypes, try to match the card to one of these cube archetypes based on the card's abilities and colors: "
+    "WU Storm, UB Cipher, BR Token Collection, RG Control, GW Vehicles, WB ETB/Death Value, BG Artifacts, UR Enchantments, RW Self-Mill, GU Prowess. "
+    "Return archetypes as an array of matching archetype names. "
+    "Set imageUrl to an empty string (it will be filled later). "
+    "set 'set' to 'Set 6', always. "
+    "Try to figure out if the card is custom or not. The field name is 'custom' and should be set to true or false. "
+    "If a field is not present, use an empty string or null."
+)
+CARD_IMAGE_MAX_BYTES = 10 * 1024 * 1024
+# Image formats OpenAI's vision input accepts.
+OPENAI_IMAGE_TYPES = {"image/png", "image/jpeg", "image/webp", "image/gif"}
+
+
+def _parse_card_json(text):
+    """Pull the card JSON object out of a model reply.
+
+    Returns the parsed object, the raw text if it holds no valid JSON object,
+    or None for an empty reply."""
+    match = re.search(r"\{[\s\S]*\}", text or "")
+    if match:
+        try:
+            return json.loads(match.group(0))
+        except ValueError:
+            pass
+    return text or None
+
+
+@app.route("/api/chatgpt-analyze-card", methods=["POST"])
+@admin_required
+def chatgpt_analyze_card():
+    """Extract card JSON from an uploaded card image with ChatGPT (admin only).
+
+    Used by the "Analyze Card Image" box on the add-card page.
+    """
+    image_file = request.files.get("image")
+    if not image_file:
+        return jsonify({"error": "No image file provided"}), 400
+    image_bytes = image_file.read(CARD_IMAGE_MAX_BYTES + 1)
+    if len(image_bytes) > CARD_IMAGE_MAX_BYTES:
+        return jsonify({"error": "Image is larger than 10 MB"}), 413
+    # Trust the file's bytes, not its name or declared type.
+    mime_type = _sniff_image_type(image_bytes[:16])
+    if mime_type not in OPENAI_IMAGE_TYPES:
+        return jsonify({"error": "Upload a PNG, JPEG, WebP or GIF image"}), 400
+
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        return jsonify({"error": "OpenAI API key not configured"}), 500
+
+    image_data_url = f"data:{mime_type};base64,{base64.b64encode(image_bytes).decode('ascii')}"
+    try:
+        response = requests.post(
+            "https://api.openai.com/v1/chat/completions",
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+            },
+            json={
+                "model": "gpt-4o-mini",
+                "messages": [{
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": CARD_IMAGE_EXTRACTION_PROMPT},
+                        {"type": "image_url", "image_url": {"url": image_data_url}},
+                    ],
+                }],
+                "response_format": {"type": "json_object"},
+                "max_tokens": 1500,
+            },
+            timeout=AI_REQUEST_TIMEOUT,
+        )
+        response.raise_for_status()
+        result = response.json()
+    except (requests.exceptions.RequestException, ValueError) as e:
+        _log_ai_error("OpenAI", e)
+        return jsonify({"error": AI_ERROR_MESSAGE}), 502
+
+    choices = result.get("choices") or []
+    reply = (choices[0].get("message") or {}).get("content") if choices else None
+    card_json = _parse_card_json(reply)
+    if card_json is None:
+        return jsonify({"error": "Could not read card details from the AI response."}), 502
+    return jsonify(card_json)
+
+
 @app.route("/api/gemini-analyze-card", methods=["POST"])
+@admin_required
 def gemini_analyze_card():
-    """Analyze a card image using Gemini AI and return generated card JSON."""
+    """Analyze a card image using Gemini AI and return generated card JSON (admin only)."""
     try:
         if 'image' not in request.files:
             return jsonify({"error": "No image file provided"}), 400
@@ -3109,35 +3308,18 @@ def gemini_analyze_card():
         if not api_key:
             return jsonify({"error": "Gemini API key not configured"}), 500
 
-        # Gemini multimodal endpoint (v1beta)
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
-        headers = {"Content-Type": "application/json"}
+        # Gemini multimodal endpoint (v1beta). Key in a header, never the URL.
+        url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
+        headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
 
         # Encode image as base64
-        import base64
         image_b64 = base64.b64encode(image_bytes).decode('utf-8')
-
-        # Prompt for card extraction
-        prompt = (
-            "You are an expert at extracting Magic: The Gathering card data from images. "
-            "Given the following card image, extract all relevant card information and return it as a JSON object with fields: "
-            "name, manaCost, type, rarity, text, power, toughness, loyalty, colors, flavorText, artist, set, imageUrl, archetypes. "
-            "For colors, use the standard Magic: The Gathering color codes: W (White), U (Blue), B (Black), R (Red), G (Green). "
-            "Return colors as an array of these single-letter codes (e.g., ['W', 'U'] for Azorius). "
-            "For archetypes, try to match the card to one of these cube archetypes based on the card's abilities and colors: "
-            "WU Storm, UB Cipher, BR Token Collection, RG Control, GW Vehicles, WB ETB/Death Value, BG Artifacts, UR Enchantments, RW Self-Mill, GU Prowess. "
-            "Return archetypes as an array of matching archetype names. "
-            "Set imageUrl to an empty string (it will be filled later). "
-            "set 'set' to 'Set 6', always. "
-            "Try to figure out if the card is custom or not. The field name is 'custom' and should be set to true or false. "
-            "If a field is not present, use an empty string or null."
-        )
 
         payload = {
             "contents": [
                 {
                     "parts": [
-                        {"text": prompt},
+                        {"text": CARD_IMAGE_EXTRACTION_PROMPT},
                         {
                             "inline_data": {
                                 "mime_type": image_file.mimetype,
@@ -3149,7 +3331,7 @@ def gemini_analyze_card():
             ]
         }
 
-        response = requests.post(url, headers=headers, json=payload)
+        response = requests.post(url, headers=headers, json=payload, timeout=AI_REQUEST_TIMEOUT)
         response.raise_for_status()
         data = response.json()
 
@@ -3158,26 +3340,13 @@ def gemini_analyze_card():
         if data.get("candidates") and len(data["candidates"]) > 0:
             candidate = data["candidates"][0]
             if candidate.get("content") and candidate["content"].get("parts") and len(candidate["content"]["parts"]) > 0:
-                text = candidate["content"]["parts"][0].get("text", "")
-                # Try to extract JSON from the text
-                import re, json as pyjson
-                match = re.search(r'\{[\s\S]*\}', text)
-                if match:
-                    try:
-                        card_json = pyjson.loads(match.group(0))
-                    except Exception:
-                        card_json = text  # fallback: return raw text
-                else:
-                    card_json = text
+                card_json = _parse_card_json(candidate["content"]["parts"][0].get("text", ""))
         if card_json is None:
             return jsonify({"error": "Could not extract card JSON from Gemini response."}), 500
         return jsonify(card_json)
-    except requests.exceptions.HTTPError as http_err:
-        logging.error(f"Gemini API HTTP error: {http_err} - Response: {http_err.response.text}")
-        return jsonify({"error": f"Gemini API error: {http_err.response.status_code}", "details": http_err.response.text}), 500
     except Exception as e:
-        logging.error(f"Error in gemini_analyze_card: {str(e)}")
-        return jsonify({"error": str(e)}), 500
+        _log_ai_error("Gemini", e)
+        return jsonify({"error": AI_ERROR_MESSAGE}), 502
 
 if __name__ == "__main__":
     # Create database indexes for better performance

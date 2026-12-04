@@ -53,10 +53,11 @@ export async function POST(
   { params }: { params: { path: string[] } }
 ) {
   const path = params.path.join('/');
-  const body = await request.text();
-  
+  // Raw bytes, not text(): decoding as UTF-8 corrupts file uploads (images).
+  const body = await request.arrayBuffer();
+
   const url = `${BACKEND_URL}/api/${path}`;
-  
+
   try {
     const response = await fetch(url, {
       method: 'POST',
@@ -92,10 +93,11 @@ export async function PUT(
   { params }: { params: { path: string[] } }
 ) {
   const path = params.path.join('/');
-  const body = await request.text();
-  
+  // Raw bytes, not text(): decoding as UTF-8 corrupts binary bodies.
+  const body = await request.arrayBuffer();
+
   const url = `${BACKEND_URL}/api/${path}`;
-  
+
   try {
     const response = await fetch(url, {
       method: 'PUT',

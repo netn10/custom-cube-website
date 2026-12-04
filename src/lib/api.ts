@@ -653,17 +653,17 @@ export async function getCubeStatistics(): Promise<{
   }
 }
 
-export async function getChatGPTResponse(prompt: string): Promise<any> {
-  return fetchFromAPI('/chatgpt_response', {
-    method: 'POST',
-    body: JSON.stringify({ prompt }),
-  });
-}
-
-export async function getChatGPTResponseAlt(prompt: string): Promise<any> {
+// Ask ChatGPT about a card. The backend builds the prompt from the card, so the
+// endpoint can't be used for arbitrary prompts:
+// 'card_prompt' sends the card's own `prompt` field; 'archetype_analysis' asks
+// which cube archetypes the card fits.
+export async function getCardAIResponse(
+  cardId: string,
+  task: 'card_prompt' | 'archetype_analysis'
+): Promise<any> {
   return fetchFromAPI('/chatgpt/response', {
     method: 'POST',
-    body: JSON.stringify({ prompt }),
+    body: JSON.stringify({ card_id: cardId, task }),
   });
 }
 
