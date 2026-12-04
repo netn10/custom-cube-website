@@ -812,11 +812,11 @@ export default function CardDetailPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto">
+    <div className="max-w-6xl mx-auto">
       <div className="mb-4">
         <button 
           onClick={() => router.push(getBackToCubeListURL())} 
-          className="flex items-center text-blue-500 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+          className="flex items-center text-dim hover:text-[color:var(--ink)] transition-colors"
         >
           <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -825,22 +825,22 @@ export default function CardDetailPage() {
         </button>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
-        <div className="md:flex">
-          <div className="md:w-1/3 p-4 flex justify-center">
+      <div className="pt-2">
+        <div className="md:flex md:gap-12">
+          <div className="md:w-[42%] md:sticky md:top-6 self-start py-4 flex justify-center">
             {card.imageUrl ? (
               getRelatedFaces(card.relatedFace).length > 0 && relatedCard ? (
                 <RelatedFaceCardDetail 
                   card={card} 
                   relatedCard={relatedCard} 
-                  className="mtg-card-detail fixed-card-size object-contain"
+                  className="w-full max-w-[440px] card-hang object-contain"
                 />
               ) : (
                 <CardArt
                   type={card.type}
                   src={getImageSrc(card.imageUrl)}
                   alt={card.name}
-                  className="mtg-card-detail fixed-card-size object-contain"
+                  className="w-full max-w-[440px] card-hang object-contain"
                   onError={(e) => {
                     console.error('Error loading image:', card.imageUrl);
                     e.currentTarget.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22140%22%20viewBox%3D%220%200%20100%20140%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22100%22%20height%3D%22140%22%20fill%3D%22%23eee%22%3E%3C%2Frect%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2250%22%20y%3D%2270%22%20style%3D%22fill%3A%23aaa%3Bfont-weight%3Abold%3Bfont-size%3A12px%3Bfont-family%3AArial%2C%20Helvetica%2C%20sans-serif%3Bdominant-baseline%3Acentral%22%3EImage%20Not%20Found%3C%2Ftext%3E%3C%2Fsvg%3E';
@@ -848,15 +848,15 @@ export default function CardDetailPage() {
                 />
               )
             ) : (
-              <div className="mtg-card-detail bg-gray-300 dark:bg-gray-700 flex items-center justify-center fixed-card-size object-contain">
+              <div className="w-full max-w-[440px] aspect-[2.5/3.5] panel flex items-center justify-center">
                 <span className="text-gray-500 dark:text-gray-400">No Image Available</span>
               </div>
             )}
           </div>
           
-          <div className="md:w-2/3 p-6">
+          <div className="md:flex-1 py-4">
             <div className="flex justify-between items-start mb-4">
-              <h1 className="text-2xl font-bold dark:text-white">{card.name}</h1>
+              <h1 className="font-display text-[clamp(2.4rem,4.5vw,3.6rem)] leading-[0.95]">{card.name}</h1>
               <div 
                 className="mana-cost flex flex-row flex-wrap" 
                 dangerouslySetInnerHTML={{ __html: formatManaCost(card.manaCost) }} 
@@ -864,7 +864,7 @@ export default function CardDetailPage() {
             </div>
             
             <div className="mb-4">
-              <p className="text-gray-700 dark:text-gray-300 italic">{card.type}</p>
+              <p className="font-display text-2xl text-[color:var(--ink-soft)]">{card.type}</p>
               <div className="flex mt-2">
                 {card.colors.map((color: string) => (
                   <span 
@@ -877,12 +877,12 @@ export default function CardDetailPage() {
               </div>
             </div>
             
-            <div className="flex space-x-2 mb-4">
+            <div className="flex flex-wrap gap-3 mb-6">
               <button
                 onClick={handleAnalysisButtonClick}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg flex items-center space-x-2 transition-colors"
+                className="btn-quiet text-sm"
               >
-                <FaRobot className="text-white" />
+                <FaRobot />
                 <span>AI Analysis</span>
               </button>
               
@@ -890,9 +890,9 @@ export default function CardDetailPage() {
               {hasHistory && (
                 <button
                   onClick={() => setShowHistoryModal(true)}
-                  className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg flex items-center space-x-2 transition-colors"
+                  className="btn-quiet text-sm"
                 >
-                  <FaHistory className="text-white" />
+                  <FaHistory />
                   <span>View History</span>
                 </button>
               )}
@@ -901,9 +901,9 @@ export default function CardDetailPage() {
               {isAdmin && (
                 <button
                   onClick={() => setShowAddHistoryForm(!showAddHistoryForm)}
-                  className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg flex items-center space-x-2 transition-colors"
+                  className="btn-quiet text-sm"
                 >
-                  <FaPlus className="text-white" />
+                  <FaPlus />
                   <span>Add History</span>
                 </button>
               )}
@@ -1256,13 +1256,13 @@ export default function CardDetailPage() {
               </div>
             )}
             
-            <div className="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg mb-4">
-              <div className="flex justify-between items-start mb-2">
-                <h3 className="text-sm font-semibold dark:text-white">Card Text</h3>
+            <div className="panel p-5 mb-5">
+              <div className="flex justify-between items-start mb-3">
+                <h3 className="eyebrow">Rules text</h3>
                 <div className="flex space-x-2">
                   <button
                     onClick={copyCardText}
-                    className="px-2 py-1 bg-blue-500 hover:bg-blue-600 text-white rounded text-xs flex items-center space-x-1 transition-colors"
+                    className="btn-quiet !py-1 !px-3 text-xs"
                     title="Copy card text only"
                   >
                     <FaCopy className="w-3 h-3" />
@@ -1270,7 +1270,7 @@ export default function CardDetailPage() {
                   </button>
                   <button
                     onClick={copyFullCard}
-                    className="px-2 py-1 bg-green-500 hover:bg-green-600 text-white rounded text-xs flex items-center space-x-1 transition-colors"
+                    className="btn-quiet !py-1 !px-3 text-xs"
                     title="Copy complete card information"
                   >
                     <FaCopy className="w-3 h-3" />
@@ -1283,7 +1283,7 @@ export default function CardDetailPage() {
                   {copyMessage}
                 </div>
               )}
-              <p className="dark:text-white text-base leading-relaxed" 
+              <p className="text-[1.08rem] leading-relaxed" 
                  style={{ lineHeight: '1.6em' }}
                  dangerouslySetInnerHTML={{ __html: formatCardText(card.text) }} />
               {/* Show loyalty if planeswalker, after card text */}
@@ -1296,17 +1296,17 @@ export default function CardDetailPage() {
             
             {(card.power && card.toughness) && (
               <div className="mb-4">
-                <p className="text-lg font-semibold dark:text-white">
-                  Power/Toughness: {card.power}/{card.toughness}
+                <p className="font-display text-3xl">
+                  <span className="eyebrow mr-3 align-middle">Power / toughness</span>{card.power}/{card.toughness}
                 </p>
               </div>
             )}
             
             <div className="mb-4">
               {card.flavorText && card.flavorText.trim() !== "" && (
-                <p className="text-gray-600 dark:text-gray-400 italic">{card.flavorText}</p>
+                <p className="font-display text-xl leading-snug text-[color:var(--ink-soft)]">{card.flavorText}</p>
               )}
-              <p className="text-sm text-gray-500 dark:text-gray-500 mt-1">Illustrated by {card.artist}</p>
+              <p className="gallery-caption !mt-4"><span className="!not-italic">Illustrated by</span> <b className="!inline !text-xl">{card.artist}</b></p>
             </div>
 
             {card.set && (
@@ -1385,13 +1385,13 @@ export default function CardDetailPage() {
             {/* Edit Card Button - Only shown for authenticated admins */}
             {isAuthenticated && isAdmin && (
               <div className="mt-6 mb-4 flex flex-col gap-2">
-                <Link href={`/card/${encodeURIComponent(card.name)}/edit`} className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline inline-flex items-center">
+                <Link href={`/card/${encodeURIComponent(card.name)}/edit`} className="btn-quiet self-start">
                   <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                   </svg>
                   Edit Card
                 </Link>
-                <Link href={`/card/${encodeURIComponent(card.name)}/edit?noHistory=1`} className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline inline-flex items-center">
+                <Link href={`/card/${encodeURIComponent(card.name)}/edit?noHistory=1`} className="btn-quiet self-start">
                   <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
                   </svg>

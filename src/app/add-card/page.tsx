@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { addCard, API_BASE_URL } from '@/lib/api';
 import { Card } from '@/types/types';
 import { useAuth } from '@/contexts/AuthContext';
+import PageHeader from '@/components/PageHeader';
 
 export default function AddCard(): JSX.Element {
   const router = useRouter();
@@ -651,7 +652,7 @@ export default function AddCard(): JSX.Element {
   
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6">Add New Card</h1>
+      <PageHeader eyebrow="Admin" title={<>A new <em>card</em></>} />
       
       {errorMessage && (
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">

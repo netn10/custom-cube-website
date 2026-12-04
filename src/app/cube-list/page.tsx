@@ -9,6 +9,7 @@ import RelatedFaceCard from '@/components/RelatedFaceCard';
 import CardArt from '@/components/CardArt';
 import ExportListButton from '@/components/ExportListButton';
 import { fetchAllPages, withBackFaces, downloadImagesAsZip, describeImageExport } from '@/lib/export';
+import PageHeader from '@/components/PageHeader';
 
 // Component that uses the useSearchParams hook
 function CubeListContent() {
@@ -428,7 +429,10 @@ function CubeListContent() {
 
   return (
     <div className={`min-h-screen space-y-6 ${historicMode ? 'historic-mode-page' : ''}`}>
-      <h1 className="text-3xl font-bold text-center dark:text-white">Cube Card List</h1>
+      <PageHeader eyebrow="The whole collection" title={<>The <em>cube</em></>}>
+        Every card in the cube, original and remixed. Search it, filter it by colour or set, or step back in time with
+        historic mode.
+      </PageHeader>
       
       <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

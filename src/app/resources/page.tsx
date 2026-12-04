@@ -1,6 +1,7 @@
 'use client';
 
 import { FaFilePdf, FaDownload, FaExternalLinkAlt, FaLayerGroup } from 'react-icons/fa';
+import PageHeader from '@/components/PageHeader';
 
 export default function ResourcesPage() {
   const resources = [
@@ -35,7 +36,9 @@ export default function ResourcesPage() {
 
   return (
     <main className="max-w-5xl mx-auto px-4 py-10">
-      <h1 className="text-4xl font-bold mb-8 text-center">Resources</h1>
+      <PageHeader eyebrow="To print and keep" title={<><em>Resources</em></>}>
+        The whole cube as printable files.
+      </PageHeader>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {resources.map((res, idx) => (
           <div

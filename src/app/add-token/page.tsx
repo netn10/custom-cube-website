@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { addToken } from '@/lib/api';
 import { Token } from '@/types/types';
 import { useAuth } from '@/contexts/AuthContext';
+import PageHeader from '@/components/PageHeader';
 
 export default function AddToken(): JSX.Element {
   const router = useRouter();
@@ -419,7 +420,7 @@ export default function AddToken(): JSX.Element {
   
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6 dark:text-white">Add New Token</h1>
+      <PageHeader eyebrow="Admin" title={<>A new <em>token</em></>} />
       
       {errorMessage && (
         <div className="bg-red-100 dark:bg-red-900 border border-red-400 dark:border-red-700 text-red-700 dark:text-red-200 px-4 py-3 rounded mb-4">

@@ -2,205 +2,130 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useTheme } from './ThemeProvider';
 import { useState } from 'react';
-import { FaSun, FaMoon, FaBars, FaTimes, FaUser, FaSignOutAlt, FaUserPlus } from 'react-icons/fa';
+import { FaBars, FaTimes } from 'react-icons/fa';
+import { useTheme } from './ThemeProvider';
 import { useAuth } from '@/contexts/AuthContext';
+
+const navLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'Cube List', path: '/cube-list' },
+  { name: 'Archetypes', path: '/archetypes' },
+  { name: 'Tokens', path: '/tokens' },
+  { name: 'Tools', path: '/tools' },
+  { name: 'Resources', path: '/resources' },
+  { name: 'About', path: '/about' },
+];
+
+// Only admins can add cards and tokens.
+const adminLinks = [
+  { name: 'Add Card', path: '/add-card' },
+  { name: 'Add Token', path: '/add-token' },
+];
+
+function isActive(pathname: string, path: string) {
+  return path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(path + '/');
+}
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const pathname = usePathname();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isAuthenticated, isAdmin, logout } = useAuth();
+  const pathname = usePathname() || '/';
   const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const { isAuthenticated, isAdmin, logout } = useAuth();
 
-  // Filter navLinks based on authentication status
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Archetypes', path: '/archetypes' },
-    { name: 'Cube List', path: '/cube-list' },
-    { name: 'Tokens', path: '/tokens' },
-    { name: 'Resources', path: '/resources' },
-    { name: 'Tools', path: '/tools' },
-    { name: 'About', path: '/about' },
-  ];
-  
-  // Only admin users can add/edit cards
-  const adminLinks = [
-    { name: 'Add Card', path: '/add-card' },
-    { name: 'Add Token', path: '/add-token' },
-  ];
-  
   const handleLogout = () => {
     logout();
-    // Redirect to home page after logout
     router.push('/');
   };
 
+  const links = isAdmin ? [...navLinks, ...adminLinks] : navLinks;
+
   return (
-    <nav className="bg-gray-800 dark:bg-gray-900 text-white shadow-md text-sm">
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center h-12">
-          <div className="flex items-center">
-            <Link href="/" className="text-lg font-bold">
-              Custom MTG Cube
+    <header className="relative z-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between h-20">
+        <Link href="/" className="group flex items-baseline gap-2 whitespace-nowrap" onClick={() => setOpen(false)}>
+          <span className="font-display text-[1.7rem] font-semibold tracking-tight leading-none">
+            That Weird <em className="text-[color:var(--accent)] not-italic">Cube</em>
+          </span>
+        </Link>
+
+        <nav className="hidden lg:flex items-center gap-5 whitespace-nowrap" aria-label="Main">
+          {links.map(link => (
+            <Link
+              key={link.path}
+              href={link.path}
+              className={`nav-link ${isActive(pathname, link.path) ? 'nav-link-active' : ''}`}
+            >
+              {link.name}
             </Link>
-          </div>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-4">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                href={link.path}
-                className={`nav-link ${
-                  pathname === link.path ? 'bg-gray-700 text-white' : 'text-gray-300'
-                }`}
-              >
-                {link.name}
+          ))}
+          <span className="h-5 w-px bg-[color:var(--line-strong)]" aria-hidden="true" />
+          {isAuthenticated ? (
+            <button onClick={handleLogout} className="nav-link">
+              Log out
+            </button>
+          ) : (
+            <>
+              <Link href="/login" className={`nav-link ${pathname === '/login' ? 'nav-link-active' : ''}`}>
+                Log in
               </Link>
-            ))}
-            
-            {/* Admin only links */}
-            {isAdmin && 
-              adminLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  href={link.path}
-                  className={`nav-link ${
-                    pathname === link.path ? 'bg-green-700 text-white' : 'text-green-400'
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))
-            }
-            
-            {/* Authentication links */}
-            {isAuthenticated ? (
-              <button
-                onClick={handleLogout}
-                className="text-gray-300 hover:bg-gray-700 hover:text-white flex items-center px-3 py-2 rounded-md text-sm font-medium"
-              >
-                <FaSignOutAlt className="mr-1" /> Logout
-              </button>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className={`nav-link ${
-                    pathname === '/login' ? 'bg-gray-700 text-white' : 'text-gray-300'
-                  }`}
-                >
-                  <FaUser className="mr-1 inline" /> Login
-                </Link>
-                <Link
-                  href="/register"
-                  className={`nav-link ${
-                    pathname === '/register' ? 'bg-gray-700 text-white' : 'text-gray-300'
-                  }`}
-                >
-                  <FaUserPlus className="mr-1 inline" /> Register
-                </Link>
-              </>
-            )}
-            
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-gray-700 transition-colors duration-200"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {theme === 'dark' ? <FaSun className="h-5 w-5" /> : <FaMoon className="h-5 w-5" />}
-            </button>
-          </div>
+              <Link href="/register" className={`nav-link ${pathname === '/register' ? 'nav-link-active' : ''}`}>
+                Join
+              </Link>
+            </>
+          )}
+          <button
+            onClick={toggleTheme}
+            className="nav-link"
+            aria-label={theme === 'dark' ? 'Switch to daylight' : 'Switch to lamplight'}
+            title={theme === 'dark' ? 'Daylight' : 'Lamplight'}
+          >
+            {theme === 'dark' ? 'Day' : 'Night'}
+          </button>
+        </nav>
 
-          {/* Mobile Navigation Button */}
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-gray-700 transition-colors duration-200 mr-2"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {theme === 'dark' ? <FaSun className="h-5 w-5" /> : <FaMoon className="h-5 w-5" />}
-            </button>
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 rounded-md hover:bg-gray-700 transition-colors duration-200"
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? <FaTimes className="h-6 w-6" /> : <FaBars className="h-6 w-6" />}
-            </button>
-          </div>
+        <div className="lg:hidden flex items-center gap-4">
+          <button onClick={toggleTheme} className="nav-link" aria-label="Toggle light and dark">
+            {theme === 'dark' ? 'Day' : 'Night'}
+          </button>
+          <button onClick={() => setOpen(o => !o)} className="p-2 text-[color:var(--ink)]" aria-label="Menu" aria-expanded={open}>
+            {open ? <FaTimes className="h-5 w-5" /> : <FaBars className="h-5 w-5" />}
+          </button>
         </div>
-
-        {/* Mobile Navigation Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden py-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                href={link.path}
-                className={`block py-2 px-4 ${
-                  pathname === link.path ? 'bg-gray-700 text-white' : 'text-gray-300'
-                }`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.name}
-              </Link>
-            ))}
-            
-            {/* Admin only links - Mobile */}
-            {isAdmin && 
-              adminLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  href={link.path}
-                  className={`block py-2 px-4 ${
-                    pathname === link.path ? 'bg-green-700 text-white' : 'text-green-400'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))
-            }
-            
-            {/* Authentication links - Mobile */}
-            {isAuthenticated ? (
-              <button
-                onClick={() => {
-                  handleLogout();
-                  setIsMenuOpen(false);
-                }}
-                className="block w-full text-left py-2 px-4 text-gray-300 hover:bg-gray-700 hover:text-white"
-              >
-                <FaSignOutAlt className="mr-1 inline" /> Logout
-              </button>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  className={`block py-2 px-4 ${
-                    pathname === '/login' ? 'bg-gray-700 text-white' : 'text-gray-300'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <FaUser className="mr-1 inline" /> Login
-                </Link>
-                <Link
-                  href="/register"
-                  className={`block py-2 px-4 ${
-                    pathname === '/register' ? 'bg-gray-700 text-white' : 'text-gray-300'
-                  }`}
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <FaUserPlus className="mr-1 inline" /> Register
-                </Link>
-              </>
-            )}
-          </div>
-        )}
       </div>
-    </nav>
+
+      {open && (
+        <nav className="lg:hidden max-w-7xl mx-auto px-4 pb-4 flex flex-col gap-1" aria-label="Main">
+          {links.map(link => (
+            <Link
+              key={link.path}
+              href={link.path}
+              onClick={() => setOpen(false)}
+              className={`py-2 font-display text-2xl ${isActive(pathname, link.path) ? 'text-[color:var(--accent)]' : ''}`}
+            >
+              {link.name}
+            </Link>
+          ))}
+          <div className="rule-painted my-2" />
+          {isAuthenticated ? (
+            <button
+              onClick={() => {
+                handleLogout();
+                setOpen(false);
+              }}
+              className="py-2 text-left text-dim"
+            >
+              Log out
+            </button>
+          ) : (
+            <div className="flex gap-6 py-2 text-dim">
+              <Link href="/login" onClick={() => setOpen(false)}>Log in</Link>
+              <Link href="/register" onClick={() => setOpen(false)}>Join</Link>
+            </div>
+          )}
+        </nav>
+      )}
+    </header>
   );
 }

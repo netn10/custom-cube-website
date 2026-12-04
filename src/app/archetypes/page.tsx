@@ -5,6 +5,7 @@ import { getArchetypes, getArchetypeCards, getRandomArchetypeCards } from '@/lib
 import { Archetype, Card } from '@/types/types';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ManaSwatch } from '@/components/Paint';
 import { FaChevronDown, FaChevronUp, FaInfoCircle, FaCaretRight } from 'react-icons/fa';
 
 // Color mapping for visual representation
@@ -300,7 +301,7 @@ export default function ArchetypesPage() {
   // Get formatted color names for display
   const getColorNames = (colors: string[]) => {
     if (colors.length === 0) return 'Colorless';
-    return colors.map(c => colorNames[c]).join('-');
+    return colors.map(c => colorNames[c]).join(' · ');
   };
   
   // Function to fetch specific cards for an archetype
@@ -357,192 +358,78 @@ export default function ArchetypesPage() {
   });
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Hero Section */}
-        <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-lg shadow-xl mb-10 overflow-hidden">
-          <div className="px-6 py-12 md:py-20 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Cube Archetypes</h1>
-            <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto">
-              Explore the unique archetypes that define this custom cube. Each archetype represents a distinct strategy and playstyle.
-            </p>
-          </div>
-        </div>
+    <div className="pb-10">
+      <header className="pt-6 pb-14 max-w-3xl">
+        <p className="eyebrow">Ten colour pairs · ten ways to play</p>
+        <h1 className="heading-painted mt-4 !text-[clamp(2.8rem,6vw,4.6rem)]">
+          The ten <em>palettes</em>
+        </h1>
+        <p className="mt-6 text-xl text-[color:var(--ink-soft)]">
+          Every two-colour pair in the cube has its own archetype, mixed from its two paints. Most of them play nothing like
+          the Magic you know.
+        </p>
+      </header>
 
-        {loading ? (
-          <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-          </div>
-        ) : error ? (
-          <div className="text-center text-red-500 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">{error}</div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {sortedArchetypes.map((archetype) => (
-              <div 
+      {loading ? (
+        <p className="font-display text-2xl text-dim py-16">Mixing the paints…</p>
+      ) : error ? (
+        <div className="panel p-6 text-center">{error}</div>
+      ) : (
+        <div className="space-y-6">
+          {sortedArchetypes.map((archetype, i) => {
+            const cards = (archetypeCardsMap[archetype.id] || []).slice(0, 3);
+            return (
+              <article
                 key={archetype.id}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-lg"
+                className="reveal grid md:grid-cols-[1.05fr_1fr] gap-10 items-center py-10 border-t border-[color:var(--line)]"
               >
-                {/* Archetype Header */}
-                <div 
-                  className={`p-5 ${getArchetypeColorClasses(archetype.colors)} cursor-pointer transition-all duration-200 hover:brightness-105`}
-                  onClick={() => fetchArchetypeCards(archetype.id)}
-                >
-                  <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
-                    <h3 className="text-2xl font-bold truncate">{archetype.name}</h3>
-                    <div className="flex space-x-2 flex-shrink-0">
-                      {archetype.colors.map((color) => (
-                        <div 
-                          key={color} 
-                          className={`w-7 h-7 rounded-full flex items-center justify-center font-bold ${colorMap[color]} shadow-sm`}
-                        >
-                          {color}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Archetype Description */}
-                <div className="p-5 dark:text-white">
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <p className={`${expandedArchetype === archetype.id ? '' : 'line-clamp-3'} text-gray-700 dark:text-gray-300`}>
-                        {archetype.description}
-                      </p>
-                    </div>
-                  </div>
-                  
-                  {/* Representative Cards Display - Left, Center, Right */}
-                  <div className="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
-                    <h4 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3 flex items-center">
-                      <FaInfoCircle className="mr-2" /> Example Cards
-                    </h4>
-                                        {cardsLoading ? (
-                      <div className="flex justify-center items-center h-32">
-                        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
-                      </div>
-                    ) : archetypeCardsMap[archetype.id]?.length > 0 ? (
-                      <div className="flex justify-between h-48 gap-2">
-                        {/* Left Card */}
-                        <div 
-                          className={`w-1/3 h-full rounded-lg overflow-hidden border-2 ${archetypeCardsMap[archetype.id]?.[0] ? getCardColorClasses(archetypeCardsMap[archetype.id][0].colors) : 'border-gray-300'} hover:shadow-xl transition-all duration-200 transform hover:scale-[1.03] hover:z-20 relative`}
-                        >
-                          
-                          {archetypeCardsMap[archetype.id]?.[0]?.imageUrl ? (
-                            <Link href={`/card/${encodeURIComponent(archetypeCardsMap[archetype.id][0].name)}`} className="block h-full">
-                              <div className="relative h-full w-full">
-                                <Image 
-                                  src={archetypeCardsMap[archetype.id][0].imageUrl} 
-                                  alt={`Left - ${archetypeCardsMap[archetype.id][0].name}`}
-                                  fill
-                                  sizes="(max-width: 768px) 33vw, 150px"
-                                  className="object-cover"
-                                  onError={() => {
-                                    console.error(`Failed to load image: ${archetypeCardsMap[archetype.id][0].imageUrl}`);
-                                  }}
-                                  unoptimized={true}
-                                />
-                              </div>
-                            </Link>
-                          ) : (
-                            <div className="h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center p-2 text-center">
-                              <span className="text-sm font-medium dark:text-white">
-                                {archetypeCardsMap[archetype.id]?.[0]?.name || 'No Card'}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                        
-                        {/* Center Card */}
-                        <div 
-                          className={`w-1/3 h-full rounded-lg overflow-hidden border-2 ${archetypeCardsMap[archetype.id]?.[1] ? getCardColorClasses(archetypeCardsMap[archetype.id][1].colors) : 'border-gray-300'} hover:shadow-xl transition-all duration-200 hover:scale-[1.05] z-10 hover:z-20 relative`}
-                        >
-                          
-                          
-                          {archetypeCardsMap[archetype.id]?.[1]?.imageUrl ? (
-                            <Link href={`/card/${encodeURIComponent(archetypeCardsMap[archetype.id][1].name)}`} className="block h-full">
-                              <div className="relative h-full w-full">
-                                <Image 
-                                  src={archetypeCardsMap[archetype.id][1].imageUrl} 
-                                  alt={`Center - ${archetypeCardsMap[archetype.id][1].name}`}
-                                  fill
-                                  sizes="(max-width: 768px) 33vw, 150px"
-                                  className="object-cover"
-                                  onError={() => {
-                                    console.error(`Failed to load image: ${archetypeCardsMap[archetype.id][1].imageUrl}`);
-                                  }}
-                                  unoptimized={true}
-                                />
-                              </div>
-                            </Link>
-                          ) : (
-                            <div className="h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center p-2 text-center">
-                              <span className="text-sm font-medium dark:text-white">
-                                {archetypeCardsMap[archetype.id]?.[1]?.name || 'No Card'}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                        
-                        {/* Right Card */}
-                        <div 
-                          className={`w-1/3 h-full rounded-lg overflow-hidden border-2 ${archetypeCardsMap[archetype.id]?.[2] ? getCardColorClasses(archetypeCardsMap[archetype.id][2].colors) : 'border-gray-300'} hover:shadow-xl transition-all duration-200 transform hover:scale-[1.03] hover:z-20 relative`}
-                        >
-                          
-                          
-                          {archetypeCardsMap[archetype.id]?.[2]?.imageUrl ? (
-                            <Link href={`/card/${encodeURIComponent(archetypeCardsMap[archetype.id][2].name)}`} className="block h-full">
-                              <div className="relative h-full w-full">
-                                <Image 
-                                  src={archetypeCardsMap[archetype.id][2].imageUrl} 
-                                  alt={`Right - ${archetypeCardsMap[archetype.id][2].name}`}
-                                  fill
-                                  sizes="(max-width: 768px) 33vw, 150px"
-                                  className="object-cover"
-                                  onError={() => {
-                                    console.error(`Failed to load image: ${archetypeCardsMap[archetype.id][2].imageUrl}`);
-                                  }}
-                                  unoptimized={true}
-                                />
-                              </div>
-                            </Link>
-                          ) : (
-                            <div className="h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center p-2 text-center">
-                              <span className="text-sm font-medium dark:text-white">
-                                {archetypeCardsMap[archetype.id]?.[2]?.name || 'No Card'}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="text-center py-4">
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">No cards found for this archetype.</p>
-                      </div>
-                    )}
-                  </div>
-                  
-                  {/* More Details button */}
-                  <Link href={`/archetypes/${archetype.id}`}>
-                    <button
-                      className="mt-4 px-4 py-2.5 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors w-full font-medium shadow-sm"
-                    >
-                      More Details
-                    </button>
+                <div className={i % 2 ? 'md:order-2' : ''}>
+                  <ManaSwatch colors={archetype.colors} variant={i} className="w-full max-w-md h-[58px] block" />
+                  <p className="eyebrow mt-5">{getColorNames(archetype.colors)}</p>
+                  <h2 className="font-display text-[2.8rem] leading-none mt-2">
+                    <Link href={`/archetypes/${archetype.id}`} className="hover:text-[color:var(--accent)] transition-colors">
+                      {archetype.name}
+                    </Link>
+                  </h2>
+                  <p className="mt-4 text-lg text-[color:var(--ink-soft)] max-w-lg">{archetype.description}</p>
+                  <Link href={`/archetypes/${archetype.id}`} className="link-paint inline-block mt-6 font-medium">
+                    Study this archetype →
                   </Link>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
-        
-        {archetypes.length === 0 && !loading && !error && (
-          <div className="text-center bg-gray-50 dark:bg-gray-800 rounded-lg p-12">
-            <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300">No archetypes found</h3>
-            <p className="text-gray-500 dark:text-gray-400 mt-2">The cube administrator has not defined any archetypes yet.</p>
-          </div>
-        )}
-      </div>
+                <div className={`relative h-[300px] sm:h-[340px] ${i % 2 ? 'md:order-1' : ''}`}>
+                  {cardsLoading && !cards.length ? (
+                    <p className="font-display text-xl text-dim absolute inset-0 grid place-items-center">Sketching…</p>
+                  ) : cards.length ? (
+                    cards.map((card, k) => (
+                      <Link
+                        key={`${card.id}-${k}`}
+                        href={`/card/${encodeURIComponent(card.name)}`}
+                        className="absolute top-4 w-[38%] max-w-[200px] card-hang overflow-hidden hover:!z-30"
+                        style={{
+                          left: `${[6, 31, 56][k]}%`,
+                          transform: `rotate(${[-7, 0, 7][k]}deg) translateY(${[14, 0, 14][k]}px)`,
+                          zIndex: k === 1 ? 3 : 2,
+                        }}
+                      >
+                        <img src={card.imageUrl} alt={card.name} className="w-full aspect-[2.5/3.5] object-cover" loading="lazy" />
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="text-dim italic absolute inset-0 grid place-items-center">No example cards yet.</p>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {archetypes.length === 0 && !loading && !error && (
+        <div className="panel p-12 text-center">
+          <h3 className="text-2xl">No archetypes yet</h3>
+          <p className="text-dim mt-2">The cube&apos;s archetypes haven&apos;t been defined.</p>
+        </div>
+      )}
     </div>
   );
 }

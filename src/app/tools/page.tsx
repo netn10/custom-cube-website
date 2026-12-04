@@ -6,6 +6,7 @@ import CardArt from '@/components/CardArt';
 import { useState, useRef, useEffect } from 'react';
 import { FaDice, FaRandom, FaCalculator, FaSearch, FaPlusCircle, FaList, FaRobot, FaDownload } from 'react-icons/fa';
 import { getBotDraftPick, getDraftPack, getMultipleDraftPacks, getSuggestions, addSuggestion, uploadSuggestionImage, getChatGPTCards, getCardAIResponse, getRandomPack, getShowDecks, API_BASE_URL, getImageSrc } from '@/lib/api';
+import PageHeader from '@/components/PageHeader';
 
 type Tool = {
   id: string;
@@ -147,7 +148,9 @@ export default function ToolsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-center dark:text-white">Cube Tools</h1>
+      <PageHeader eyebrow="Workbench" title={<>The <em>tools</em></>}>
+        Draft against bots, open packs, work out a mana base, or suggest a card of your own.
+      </PageHeader>
       
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {tools.map(tool => (

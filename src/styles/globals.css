@@ -22,9 +22,8 @@
   --mtg-card-width: 50mm;
   --mtg-card-height: 70mm;
   --mtg-card-aspect-ratio: calc(2.5 / 3.5);
-  --ancient-brown-color: #8B4513;
+  --ancient-brown-color: #5A3A22;
   --bg-color-current: transparent;
-  font-size: 14px;
 }
 
 /* Floating card animations */
@@ -368,21 +367,6 @@ div[style*="background-color: rgb(135, 73, 243)"] {
   100% { transform: rotate(360deg) scale(1); }
 }
 
-.dark {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 0, 0, 0;
-  --background-end-rgb: 0, 0, 0;
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
 
 .historic-mode {
   animation: fadeToAncientBrown 0.5s ease-in-out forwards;
@@ -426,17 +410,6 @@ body {
     @apply text-sm;
   }
   
-  .nav-link {
-    @apply px-4 py-2 rounded-md transition-colors duration-200 hover:bg-gray-700 hover:text-white;
-  }
-  
-  .btn-primary {
-    @apply px-4 py-2 bg-mtg-blue text-white rounded-md hover:bg-blue-700 transition-colors duration-200;
-  }
-  
-  .btn-secondary {
-    @apply px-4 py-2 bg-gray-700 text-white rounded-md hover:bg-gray-600 transition-colors duration-200;
-  }
 
   .mtg-card {
     @apply rounded-lg overflow-hidden shadow-md;

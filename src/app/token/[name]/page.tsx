@@ -207,7 +207,7 @@ export default function TokenDetailPage() {
 
         {/* Token Details */}
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
-          <h1 className="text-3xl font-bold mb-2 dark:text-white">{token.name}</h1>
+          <h1 className="font-display text-5xl leading-none mb-3">{token.name}</h1>
           
           <div className="mb-4">
             <span className="text-lg text-gray-700 dark:text-gray-300">{token.type}</span>

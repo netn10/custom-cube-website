@@ -2,43 +2,388 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  That Weird Cube — a painter's studio at night.
+  Dark (default): a Prussian-blue ground, chalk whites, paint straight from the
+  tube (cadmium orange, viridian, vermilion).
+  Light: daylight on cool linen, Prussian ink.
+  tailwind.config.js maps Tailwind's palettes onto the same pigments.
+*/
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --ground: #E9ECEB;
+  --ground-2: #DFE4E4;
+  --panel: #F2F4F2;
+  --panel-2: #F8F9F7;
+  --ink: #0E1822;
+  --ink-soft: #2A3A4A;
+  --dim: #556779;
+  --line: rgba(14, 24, 34, 0.14);
+  --line-strong: rgba(14, 24, 34, 0.28);
+  --accent: #C7641A;          /* cadmium orange, deepened for daylight */
+  --accent-ink: #0E1822;
+  --accent-2: #2F7F73;        /* viridian */
+  --stroke: #F2913A;
+  --weave: 0.05;
+  --shadow-card: 0 1px 0 rgba(0,0,0,.25), 0 18px 30px -18px rgba(10,20,30,.55);
+  --font-size-root: 15px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
+.dark {
+  --ground: #0E1822;
+  --ground-2: #132030;
+  --panel: #132131;
+  --panel-2: #18293B;
+  --ink: #EEE9DD;
+  --ink-soft: #C9D2DA;
+  --dim: #8FA0B0;
+  --line: rgba(238, 233, 221, 0.12);
+  --line-strong: rgba(238, 233, 221, 0.24);
+  --accent: #F2913A;
+  --accent-ink: #14100A;
+  --accent-2: #5FB3A6;
+  --stroke: #F2913A;
+  --weave: 0.07;
+  --shadow-card: 0 0 0 1px rgba(0,0,0,.6), 0 28px 40px -22px rgba(0,0,0,.95);
+}
+
+@layer base {
+  html {
+    font-size: var(--font-size-root);
+  }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body), system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Raw canvas: a fine horizontal and vertical weave, fixed under everything. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--weave);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .6 0 0 0 0 .65 0 0 0 1 0'/%3E%3C/filter%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.06 .9' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .6 0 0 0 0 .65 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23w)'/%3E%3Crect width='300' height='300' filter='url(%23v)'/%3E%3C/svg%3E");
+  }
+  /* Glazes: thin washes of ochre, ultramarine and sienna in the corners. */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(60% 40% at 12% 0%, rgba(242, 145, 58, 0.07), transparent 70%),
+      radial-gradient(50% 50% at 100% 25%, rgba(95, 179, 166, 0.07), transparent 70%),
+      radial-gradient(80% 60% at 50% 120%, rgba(98, 153, 207, 0.08), transparent 70%);
+  }
+  #studio {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+  /* Kalnia has no italic; emphasis is its widest cut in cadmium orange. */
+  h1 em, h2 em, h3 em, .font-display em {
+    font-style: normal;
+    font-variation-settings: 'wdth' 125;
+    color: var(--accent);
+  }
+  h4, h5, h6 {
+    font-weight: 700;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgba(242, 145, 58, 0.35);
+  }
+
+  input, select, textarea {
+    color: var(--ink);
+  }
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+  select,
+  textarea {
+    background-color: var(--panel-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--dim);
+    opacity: .8;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible,
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  input[type='checkbox'], input[type='radio'] {
+    accent-color: var(--accent);
+  }
+
+  * {
+    scrollbar-color: var(--line-strong) transparent;
   }
 }
 
 @layer components {
-  .btn-primary {
-    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200;
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
   }
-  
-  .btn-secondary {
-    @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-md transition-colors duration-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white;
+
+  /* Small-caps label in ochre, like a gallery placard. */
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
-  
-  .btn-danger {
-    @apply bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200;
+
+  .text-dim {
+    color: var(--dim);
   }
-  
+
+  /* A section heading with one word picked out in ochre italics. */
+  .heading-painted {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1;
+  }
+  .heading-painted em {
+    font-style: normal;
+    font-variation-settings: 'wdth' 125;
+    color: var(--accent);
+  }
+
+  /* Panels are primed boards: slightly lighter than the ground, hairline edge. */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  /* Buttons are brush strokes. */
+  .btn-paint,
+  .btn-primary,
+  .btn-danger,
   .btn-success {
-    @apply bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-md transition-colors duration-200;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .7rem 1.6rem;
+    font-weight: 700;
+    color: var(--accent-ink);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    border: 0;
+    border-radius: 0;
+    transition: transform .15s ease, filter .15s ease;
+    cursor: pointer;
   }
-  
-  .card-hover {
-    @apply transition-transform duration-300 hover:scale-105 hover:shadow-md cursor-pointer;
+  .btn-paint, .btn-primary {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-20' y='-20' width='240' height='100'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .22' numOctaves='3' seed='3' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='12' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath d='M9 31 C55 22 140 39 191 28' stroke='%23F2913A' stroke-width='40' stroke-linecap='round' fill='none' filter='url(%23b)'/%3E%3C/svg%3E");
   }
-  
+  .btn-danger {
+    color: #FFF6EC;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-20' y='-20' width='240' height='100'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .22' numOctaves='3' seed='5' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='12' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath d='M9 30 C60 38 140 22 191 31' stroke='%23B13A24' stroke-width='40' stroke-linecap='round' fill='none' filter='url(%23b)'/%3E%3C/svg%3E");
+  }
+  .btn-success {
+    color: #F6F1E4;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-20' y='-20' width='240' height='100'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .22' numOctaves='3' seed='8' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='12' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cpath d='M9 29 C70 22 130 38 191 30' stroke='%23377C72' stroke-width='40' stroke-linecap='round' fill='none' filter='url(%23b)'/%3E%3C/svg%3E");
+  }
+  .btn-paint:hover, .btn-primary:hover, .btn-danger:hover, .btn-success:hover {
+    transform: translateY(-1px) rotate(-0.4deg);
+    filter: brightness(1.06);
+  }
+  .btn-paint:disabled, .btn-primary:disabled, .btn-danger:disabled, .btn-success:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Quiet buttons: an outlined board, no fill. */
+  .btn-secondary, .btn-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .6rem 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    transition: border-color .15s, background-color .15s;
+  }
+  .btn-secondary:hover, .btn-quiet:hover {
+    border-color: var(--accent);
+    background: rgba(242, 145, 58, 0.10);
+  }
+
+  /* A text link with a hand-drawn ochre underline. */
+  .link-paint {
+    color: var(--ink);
+    text-decoration: none;
+    background: no-repeat left bottom / 100% 6px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C30 2 70 9 98 4' stroke='%23F2913A' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    padding-bottom: 5px;
+  }
+  .link-paint:hover {
+    color: var(--accent);
+  }
+
+  .nav-link {
+    position: relative;
+    padding: .35rem .1rem;
+    color: var(--dim);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: .74rem;
+    font-weight: 500;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    transition: color .15s;
+  }
+  .nav-link:hover {
+    color: var(--ink);
+  }
+  .nav-link-active {
+    color: var(--ink);
+    background: no-repeat center bottom / 100% 7px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C30 2 70 9 98 4' stroke='%23F2913A' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  /* Museum label under a card: ochre rule, title in the display face. */
+  .gallery-caption {
+    margin-top: .8rem;
+    padding-left: .75rem;
+    border-left: 2px solid var(--accent);
+  }
+  .gallery-caption b {
+    display: block;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 500;
+    font-size: 1.12rem;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .gallery-caption span {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: .66rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  /* Cards hang like small paintings: a soft cast shadow, lifted on hover. */
+  .card-hang {
+    border-radius: 4.6% / 3.3%;
+    box-shadow: var(--shadow-card);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card-hang:hover {
+    transform: translateY(-4px) rotate(-0.4deg);
+  }
+
+  /* A hairline with a painted swell in the middle. */
+  .rule-painted {
+    height: 10px;
+    background: no-repeat center / 100% 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C100 4 160 7 200 5 C240 3 300 6 400 5' stroke='%23F2913A' stroke-opacity='.45' stroke-width='1.4' fill='none'/%3E%3C/svg%3E");
+  }
+
   .mtg-card {
-    @apply rounded-lg shadow-md max-w-full h-auto;
-    aspect-ratio: 63/88;
+    border-radius: 4.6% / 3.3%;
   }
+
+  /* A strip of masking tape holding a card to the studio wall. */
+  .tape {
+    position: absolute;
+    left: 50%;
+    top: -12px;
+    width: 76px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(226, 222, 206, 0.6);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    clip-path: polygon(3% 8%, 9% 0, 15% 9%, 22% 1%, 30% 8%, 38% 0, 46% 7%, 54% 0, 62% 8%, 70% 1%, 78% 9%, 86% 0, 93% 8%, 100% 2%,
+      97% 92%, 91% 100%, 84% 91%, 76% 100%, 68% 92%, 60% 100%, 52% 93%, 44% 100%, 36% 92%, 28% 100%, 20% 91%, 12% 100%, 5% 93%, 0 100%);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .dark .tape {
+    background: rgba(214, 210, 192, 0.42);
+  }
+
+  /* Cards from an opened pack are painted in: from a blurred wash to sharp. */
+  .paint-in {
+    opacity: 0;
+    animation: paintIn .7s cubic-bezier(.2, .7, .2, 1) forwards;
+  }
+}
+
+/* ---- Studio effects (components/StudioEffects.tsx) ---- */
+
+/* Paint-in reveal: hidden only once the script is running, so without it
+   everything simply shows. */
+.js-reveal .reveal {
+  opacity: 0;
+  filter: blur(8px) saturate(.5);
+  translate: 0 18px;
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), filter 1.1s cubic-bezier(.2,.7,.2,1), translate .9s cubic-bezier(.2,.7,.2,1);
+}
+.js-reveal .reveal.is-in {
+  opacity: 1;
+  filter: none;
+  translate: 0 0;
+}
+
+/* Tilting cards: lean toward the pointer; a sheen follows it. Uses the
+   individual `rotate`/`scale` properties so inline transforms still work. */
+.card-hang {
+  position: relative;
+  transform-style: preserve-3d;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card-hang:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  }
+  .card-hang::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .22), transparent 45%);
+    mix-blend-mode: soft-light;
+  }
+  .card-hang:hover::after {
+    opacity: 1;
+  }
+}
+
+@keyframes paintIn {
+  0% { opacity: 0; filter: blur(10px) saturate(.4); transform: translateY(14px) rotate(var(--tilt, 0deg)) scale(.96); }
+  60% { opacity: 1; filter: blur(2px) saturate(.9); }
+  100% { opacity: 1; filter: none; transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paint-in { animation: none; opacity: 1; }
+  .card-hang:hover, .btn-paint:hover, .btn-primary:hover { transform: none; }
 }

@@ -6,6 +6,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { getArchetypeById, getArchetypeCards } from '@/lib/api';
 import { Archetype, Card } from '@/types/types';
+import { ManaSwatch, MANA_NAME } from '@/components/Paint';
 
 export default function ArchetypePage() {
   const params = useParams();
@@ -99,7 +100,7 @@ export default function ArchetypePage() {
       <div className="mb-4">
         <button 
           onClick={() => router.back()} 
-          className="flex items-center text-blue-500 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+          className="flex items-center text-dim hover:text-[color:var(--ink)] transition-colors"
         >
           <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -108,25 +109,14 @@ export default function ArchetypePage() {
         </button>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
-        <div className="flex items-center mb-4">
-          <h1 className="text-3xl font-bold mr-4 dark:text-white">{archetype.name} Archetype</h1>
-          <div className="flex space-x-1">
-            {archetype.colors.map((color: string) => (
-              <span 
-                key={color} 
-                className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${colorMap[color]}`}
-              >
-                {color}
-              </span>
-            ))}
-          </div>
-        </div>
+      <div className="pt-2 pb-4">
+        <ManaSwatch colors={archetype.colors} className="w-full max-w-lg h-[64px] block" />
+        <p className="eyebrow mt-5">{archetype.colors.map((c: string) => MANA_NAME[c] ?? c).join(' · ')} · archetype</p>
+        <h1 className="font-display text-[clamp(2.8rem,6vw,4.6rem)] leading-[0.95] mt-2">{archetype.name}</h1>
+        <p className="text-xl mt-5 mb-8 max-w-2xl text-[color:var(--ink-soft)]">{archetype.description}</p>
         
-        <p className="text-lg mb-6 dark:text-gray-300">{archetype.description}</p>
-        
-        <div className="bg-gray-100 dark:bg-gray-700 p-4 rounded-lg mb-6">
-          <h2 className="text-xl font-semibold mb-3 dark:text-white">Strategy Guide</h2>
+        <div className="panel p-6 mb-6 max-w-3xl">
+          <h2 className="eyebrow mb-3">How to draft it</h2>
           <p className="dark:text-gray-300">
             The {archetype.name} archetype focuses on {archetype.description.toLowerCase()} 
             This archetype is primarily in {archetype.colors.join('/')} colors and works well with cards that synergize with its main strategy.

@@ -6,6 +6,7 @@ import { getTokens, API_BASE_URL } from '@/lib/api';
 import { Token } from '@/types/types';
 import ExportListButton from '@/components/ExportListButton';
 import { fetchAllPages, downloadImagesAsZip, describeImageExport } from '@/lib/export';
+import PageHeader from '@/components/PageHeader';
 
 export default function TokensPage() {
   const [tokens, setTokens] = useState<Token[]>([]);
@@ -308,7 +309,9 @@ export default function TokensPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-center dark:text-white">Tokens</h1>
+      <PageHeader eyebrow="The supporting cast" title={<>The <em>tokens</em></>}>
+        Every token the cube&apos;s cards can make, each with its own art.
+      </PageHeader>
       
       <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

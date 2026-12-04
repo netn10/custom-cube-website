@@ -1,9 +1,11 @@
 'use client';
+import PageHeader from '@/components/PageHeader';
+
 
 export default function AboutPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-      <h1 className="text-3xl font-bold text-center dark:text-white">About This Cube</h1>
+      <PageHeader eyebrow="Notes from the studio" title={<>About the <em>cube</em></>} />
       
       <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
         <div className="prose dark:prose-invert max-w-none">
