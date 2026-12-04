@@ -1651,7 +1651,7 @@
   },
   {
     "id": "swarm-of-night-s-sky-fb4",
-    "name": "Swarm of Night's Sky",
+    "name": "Nebular Butterfly",
     "manaCost": "{1}{U}",
     "type": "Enchantment Creature — Insect",
     "rarity": "Rare",
@@ -1665,9 +1665,9 @@
     ],
     "power": "1",
     "toughness": "1",
-    "artist": "NightCafe",
+    "artist": "ESO",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/forth-batch__blue__swarm-20of-20night-e2-80-99s-20sky-20.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__blue__nebular-butterfly--eso.png"
   },
   {
     "id": "taukai-spellstainer-fb4",
