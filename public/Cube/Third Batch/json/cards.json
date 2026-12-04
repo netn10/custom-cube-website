@@ -1401,13 +1401,13 @@
     "power": "1",
     "toughness": "1",
     "flavorText": "\"Let's see what the buzz is all about...\"",
-    "artist": "DALL-E 3",
+    "artist": "DatPhamdrawing",
     "relatedTokens": [
       "Clue"
     ],
     "relatedFace": "ZebZeb, Master Detective",
     "set": "Set 3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__black__zebzeb-first-day-at-the-job--crown.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__black__zebzeb-first-day-at-the-job--datphamdrawing.png"
   },
   {
     "id": "zebzeb-master-detective-tb3",
@@ -1425,12 +1425,12 @@
     "power": "3",
     "toughness": "2",
     "flavorText": "\"... I see. The truth really stings.\"",
-    "artist": "DALL-E 3",
+    "artist": "TheWildsea",
     "manaCost": "",
     "facedown": true,
     "relatedFace": "ZebZeb, First Day at the Job",
     "set": "Set 3",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__blue__zebzeb-master-detective--crown.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/third-batch__blue__zebzeb-master-detective--thewildsea.png"
   },
   {
     "id": "arbiter-approved-material-tb3",
