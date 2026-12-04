@@ -251,7 +251,7 @@
   },
   {
     "id": "bolrac-clan-gauntlets-sb6",
-    "name": "Bolrac-Clan Gauntlets",
+    "name": "Bolrac-Clan Axe",
     "manaCost": "{2}{R}",
     "type": "Artifact — Equipment",
     "rarity": "Rare",
@@ -263,9 +263,9 @@
     "archetypes": [],
     "set": "Set 6",
     "flavorText": "The Bolrac-Clan believes that the tools to dismantle society must be crafted from materials untainted by society.",
-    "artist": "Imagen 2",
+    "artist": "LeeSmith",
     "_supersedes": "bolrac-clan-gauntlets-fb1",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/sixth-batch__cards__bolrac-clan-gauntlets.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__bolrac-clan-axe--leesmith.png"
   },
   {
     "id": "bounteous-mankind-s-reach-to-heaven-sb6",

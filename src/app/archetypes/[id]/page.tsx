@@ -147,36 +147,6 @@ export default function ArchetypePage() {
                         e.currentTarget.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22140%22%20viewBox%3D%220%200%20100%20140%22%20preserveAspectRatio%3D%22none%22%3E%3Crect%20width%3D%22100%22%20height%3D%22140%22%20fill%3D%22%23eee%22%3E%3C%2Frect%3E%3Ctext%20text-anchor%3D%22middle%22%20x%3D%2250%22%20y%3D%2270%22%20style%3D%22fill%3A%23aaa%3Bfont-weight%3Abold%3Bfont-size%3A12px%3Bfont-family%3AArial%2C%20Helvetica%2C%20sans-serif%3Bdominant-baseline%3Acentral%22%3EImage%20Not%20Found%3C%2Ftext%3E%3C%2Fsvg%3E';
                       }}
                     />
-                    <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-70 p-2">
-                      <h3 className="font-bold text-white text-sm truncate">{card.name}</h3>
-                      <div className="flex items-center justify-between mt-1">
-                        <div className="flex space-x-1">
-                          {card.colors.map((color: string) => {
-                            const colorClasses: Record<string, string> = {
-                              W: 'bg-mtg-white text-black',
-                              U: 'bg-mtg-blue text-white',
-                              B: 'bg-mtg-black text-black',
-                              R: 'bg-mtg-red text-white',
-                              G: 'bg-mtg-green text-white',
-                            };
-                            
-                            return (
-                              <span 
-                                key={color} 
-                                className={`w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold ${colorClasses[color]}`}
-                              >
-                                {color}
-                              </span>
-                            );
-                          })}
-                        </div>
-                        {card.custom && (
-                          <span className="text-xs px-1 py-0.5 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full">
-                            Custom
-                          </span>
-                        )}
-                      </div>
-                    </div>
                   </div>
                 ) : (
                   <div className="h-full bg-gray-300 dark:bg-gray-700 flex items-center justify-center">
