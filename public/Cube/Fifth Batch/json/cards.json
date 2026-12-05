@@ -673,9 +673,9 @@
     "power": "3",
     "toughness": "5",
     "flavorText": "A Bringer's bite gives visions of life after the Extinction. Some go mad; others live in pure bliss.",
-    "artist": "ChatGPT Images 2.6",
+    "artist": "nolysalcido",
     "set": "Set 5",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/fifth-batch__gold__jagged-teeth-20bringer--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__gold__jagged-teeth-bringer--nolysalcido.png"
   },
   {
     "id": "living-driveway-fb5",
@@ -724,7 +724,7 @@
   },
   {
     "id": "shepherd-of-the-extinction-fb5",
-    "name": "Shepherd of the Extinction",
+    "name": "Prophet of the Extinction",
     "manaCost": "{2}{W}{B}",
     "type": "Creature — Dinosaur Cleric",
     "rarity": "Rare",
@@ -737,10 +737,10 @@
     "archetypes": [],
     "power": "3",
     "toughness": "3",
-    "flavorText": "\"Who is willing of body and mind? Let us walk, unafraid! As one!\"",
-    "artist": "ChatGPT Images 2.6",
+    "flavorText": "“I see visions of unfathomable destruction. But salvation may yet be possible.”",
+    "artist": "Cornhhbread (Edited by me)",
     "set": "Set 5",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/fifth-batch__gold__shepherd-20of-20the-20extinction--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__gold__prophet-of-the-extinction--cornhhbread-edited.png"
   },
   {
     "id": "wisened-stomper-fb5",

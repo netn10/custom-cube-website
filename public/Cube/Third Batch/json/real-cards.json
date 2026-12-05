@@ -13,7 +13,7 @@
     "archetypes": [
       "Token Collection"
     ],
-    "artist": "Xabi Gaztelua",
+    "artist": "Evyn Fong",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__black-market-connections-msc.jpg",
     "_source": "Black\\Black Market Connections.jpg",
@@ -51,7 +51,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"You saved that *Urza's Saga* pack all these years for *this*?\"",
+    "flavorText": "Make your judgment wisely: The right pack will let you defeat your nemesis, but a poor choice can only end in torment. And *Homelands*.",
     "artist": "Heather Hudson",
     "set": "Unsanctioned",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__booster-tutor-und.jpg",
@@ -115,7 +115,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "artist": "Mary Kathryn Amiotte-Beaulieu",
+    "artist": "Eli Shiffrin",
     "set": "Mystery Booster Playtest Cards 2021",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__yawgmoth-s-testament-cmb2.jpg",
     "_source": "Black\\Yawgmoth's Testament.jpg"
@@ -173,8 +173,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Your artillery will burn itself out before I allow my focus to waver.\"",
-    "artist": "Donato Giancola",
+    "artist": "Terese Nielsen",
     "set": "Dominaria Remastered",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__force-of-will-dmr.jpg",
     "_source": "Blue\\Force of Will.jpg"
@@ -193,7 +192,7 @@
     "archetypes": [
       "Storm"
     ],
-    "artist": "Anthony Francisco",
+    "artist": "Ron Spencer",
     "set": "Commander 2021",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__mind-s-desire-c21.jpg",
     "_source": "Blue\\Mind's Desire.jpg"
@@ -210,8 +209,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Why vote for a mere mortal when you can vote for a god?\"",
-    "artist": "Borja Pindado",
+    "flavorText": "\"You've failed Gerrard. You've failed the Legacy. You've failed yourself. I can do no more.\"\n—Volrath, to Karn",
+    "artist": "Jeff Miracola",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__propaganda-msc.jpg",
     "_source": "Blue\\Propaganda.jpg"
@@ -401,8 +400,8 @@
     "archetypes": [
       "Self-mill"
     ],
-    "flavorText": "\"The woods are not unknowable. Certainty and order are woven with the roots.\"",
-    "artist": "Bryan Sola",
+    "flavorText": "Seeking the company of plants ensures that your wits will go to seed.",
+    "artist": "Heather Hudson",
     "power": "1",
     "toughness": "1",
     "set": "Innistrad Remastered",
@@ -680,7 +679,7 @@
     "manaCost": "",
     "type": "Land — Town // Sorcery — Adventure",
     "rarity": "Rare",
-    "text": "Value Town enters the battlefield tapped.\n{T}: Add {U} or {R}.",
+    "text": "Value Town\nValue Town enters the battlefield tapped.\n{T}: Add {U} or {R}.\n//\nTake a Trip to... {4}{U}{R}\nDraw two cards. This spell deals 2 damage to each opponent. (Then exile this card. You may play the land later from exile.)",
     "colors": [],
     "custom": false,
     "archetypes": [],
@@ -780,8 +779,8 @@
     "archetypes": [
       "Storm"
     ],
-    "flavorText": "As the mother rewrites the fabric of reality, so too does the son.",
-    "artist": "Irvin Rodriguez",
+    "flavorText": "Mages often seek to emulate the powerful relics lost to time and apocalypse.",
+    "artist": "Pete Venters",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__grapeshot-msc.jpg",
     "_source": "Red\\Grapeshot.jpg"
@@ -895,7 +894,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "artist": "Chuck Lukacs",
+    "artist": "Brian Snõddy",
     "set": "Secrets of Strixhaven Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__land-tax-soc.jpg",
     "_source": "White\\Land Tax.jpg"

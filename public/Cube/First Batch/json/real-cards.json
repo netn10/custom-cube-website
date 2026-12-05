@@ -76,8 +76,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Behold! The most arcane powers of the multiverse are mere tools in service of Doom's ambition.\"",
-    "artist": "Nino Is",
+    "artist": "Sandra Everingham",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__dark-ritual-msc.jpg",
     "_source": "Black\\Dark Ritual.jpg"
@@ -94,8 +93,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Beware the generosity of demons.",
-    "artist": "Zack Stella",
+    "artist": "Douglas Shuler",
     "set": "Commander Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__demonic-tutor-cmm.jpg",
     "_source": "Black\\Demonic Tutor.jpg"
@@ -112,8 +110,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Give of yourself, for *compleation* awaits the cleansed.\"\n—Nokar, priest of Sheoldred",
-    "artist": "PINDURSKI",
+    "flavorText": "\"We decide who is worthy of our works.\"\n—Gix, Yawgmoth praetor",
+    "artist": "Lawrence Snelly",
     "set": "Foundations",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__duress-fdn.jpg",
     "_source": "Black\\Duress.jpg"
@@ -132,7 +130,7 @@
     "archetypes": [
       "Control"
     ],
-    "artist": "Eric Deschamps",
+    "artist": "Alex Konstad",
     "set": "Double Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__fatal-push-2xm.jpg",
     "_source": "Black\\Fatal Push.jpg"
@@ -210,8 +208,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Zemo insults me by tasking me with weaklings such as you. Even together, you pose no challenge.\"\n—Radioactive Man, Dr. Chen Lu",
-    "artist": "Anthony Devine",
+    "flavorText": "\"It's a difficult task to quarantine a plague that moves with the clouds.\"\n—Esara, healer adept",
+    "artist": "Svetlin Velinov",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__toxic-deluge-msc.jpg",
     "_source": "Black\\Toxic Deluge.jpg"
@@ -228,8 +226,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Now I get it. Something awful happened on that day. I don't know what, but I do know why. Firebenders lose their bending during a solar eclipse!\"\n—Sokka",
-    "artist": "Arthur Yuan",
+    "flavorText": "\"I reeled from the blow, and then suddenly, I knew exactly what to do. Within moments, victory was mine.\"\n—Gustha Ebbasdotter,\nKjeldoran Royal Mage",
+    "artist": "Christopher Rush",
     "set": "Avatar: The Last Airbender Eternal",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__brainstorm-tle.jpg",
     "_source": "Blue\\Brainstorm.jpg"
@@ -246,7 +244,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "artist": "Zack Stella",
+    "artist": "Mark Poole",
     "set": "Duskmourn: House of Horror Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__counterspell-dsc.jpg",
     "_source": "Blue\\Counterspell.jpg"
@@ -287,8 +285,8 @@
     "archetypes": [
       "Storm"
     ],
-    "flavorText": "In the skies of the Si Wong Desert, a solitary winged lemur searched in vain for a lost friend.",
-    "artist": "Alejandro Pacheco",
+    "flavorText": "Motivation was high in the academy once students realized flunking their exams could kill them.",
+    "artist": "Jeff Miracola",
     "set": "Avatar: The Last Airbender Eternal",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__frantic-search-tle.jpg",
     "_source": "Blue\\Frantic Search.jpg"
@@ -344,8 +342,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"I've always made snap decisions. I'm just better at making the right ones now that I'm older and wiser.\"\n—Teferi",
-    "artist": "Sam Guay",
+    "flavorText": "\"Controlling time ensures you need never look impulsive again.\"\n—Teferi",
+    "artist": "Bryan Talbot",
     "set": "Dominaria Remastered",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__impulse-dmr.jpg",
     "_source": "Blue\\Impulse.jpg"
@@ -362,8 +360,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "The fatal flaw in every plan is the assumption that you know more than your enemy.",
-    "artist": "Howard Lyon",
+    "flavorText": "\"The fatal flaw in every plan is the assumption that you know more than your enemy.\"\n—Volrath",
+    "artist": "Christopher Rush",
     "set": "Double Masters 2022",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__mana-leak-2x2.jpg",
     "_source": "Blue\\Mana Leak.jpg"
@@ -380,8 +378,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "What a lonely agony, the memory of memories lost.",
-    "artist": "Greg Staples",
+    "flavorText": "\"Um . . . oh . . . what was I saying?\"\n—Reveka, Wizard Savant",
+    "artist": "Mark Tedin",
     "set": "Eternal Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__memory-lapse-ema.jpg",
     "_source": "Blue\\Memory Lapse.jpg"
@@ -398,8 +396,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"It's easy to anticipate Captain Storm's orders: take the more dangerous route.\"",
-    "artist": "Craig J Spearing",
+    "flavorText": "\"We need alternatives, Hanna,\" yelled Gerrard. \"Now!\"",
+    "artist": "John Howe",
     "set": "Tarkir: Dragonstorm Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__opt-tdc.jpg",
     "_source": "Blue\\Opt.jpg"
@@ -416,8 +414,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Tomorrow belongs to those who prepare for it today.",
-    "artist": "Dan Murayama Scott",
+    "flavorText": "\"We see the same sky as you, just through a different lens.\"",
+    "artist": "Mark Tedin",
     "set": "Tarkir: Dragonstorm Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__ponder-tdc.jpg",
     "_source": "Blue\\Ponder.jpg"
@@ -527,14 +525,14 @@
     "manaCost": "{1}",
     "type": "Artifact",
     "rarity": "Common",
-    "text": "{1}, {T}, Sacrifice this artifact: Add one mana of any color. Draw a card.",
+    "text": "{1}, {T}, Sacrifice this artifact: Add one mana of any color. Draw a card. (Activate only as an instant.)",
     "colors": [],
     "custom": false,
     "archetypes": [
       "Artifacts"
     ],
-    "flavorText": "\"As expected, this sphere's design reflects the colors of the four moons . . . plus another?\"\n—Pontifex, elder researcher",
-    "artist": "Brian Snõddy",
+    "flavorText": "\"Let insight and energy be your guides.\"\n—The Blind Seer, to Gerrard",
+    "artist": "Luca Zontini",
     "set": "Jumpstart",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__chromatic-sphere-jmp.jpg",
     "_source": "Colorless\\Chromatic Sphere.jpg"
@@ -552,7 +550,7 @@
       "Artifacts"
     ],
     "flavorText": "\"This item is not from ... now. It reflects a sky no longer ours and gleams with hope that does not exist.\"\n—Tavalus, acolyte of Korlis",
-    "artist": "Daniel Ljunggren",
+    "artist": "Alex Horley-Orlandelli",
     "set": "Time Spiral Remastered",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__chromatic-star-tsr.jpg",
     "_source": "Colorless\\Chromatic Star.jpg"
@@ -603,8 +601,8 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"What do you have that I cannot obtain?\"\n—Mairsil, the Pretender",
-    "artist": "John Avon",
+    "flavorText": "\"What do you have that I cannot obtain?\" —Mairsil, called the Pretender",
+    "artist": "Quinton Hoover",
     "set": "Secrets of Strixhaven Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__fellwar-stone-soc.jpg",
     "_source": "Colorless\\Fellwar Stone.jpg"
@@ -639,8 +637,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"We have barely begun to learn the secrets of the Fourth People. Every remnant of their presence, however cryptic, is a gift.\"\n—Akal Pakal, First Steward of Oteclan",
-    "artist": "Camille Alquier",
+    "artist": "Adam Rex",
     "set": "Secrets of Strixhaven Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__mind-stone-soc.jpg",
     "_source": "Colorless\\Mind Stone.jpg"
@@ -741,7 +738,7 @@
     "archetypes": [
       "Artifacts"
     ],
-    "artist": "Chris Rahn",
+    "artist": "Steve Argyle",
     "power": "3",
     "toughness": "3",
     "set": "Mirrodin Besieged",
@@ -847,8 +844,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Hidden within the infinite, protean rooms of the House are strange pockets of power that only the bravest dare access.",
-    "artist": "Nicholas Gregory",
+    "flavorText": "Cyclical and spiral patterns are the specialty of the Gyre Clade, which seeks to revitalize the cycles of nature.",
+    "artist": "Seb McKinnon",
     "set": "Duskmourn: House of Horror Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__growth-spiral-dsc.jpg",
     "_source": "Gold\\GU\\Growth Spiral.jpg"
@@ -991,8 +988,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "After heavy casualties in the Phyrexian invasion, the Boros mage-priests trained as many rank-and-file soldiers as possible to wield the Legion's legendary battle magic.",
-    "artist": "Eli Minaya",
+    "flavorText": "Though less well-known than its army of soldiers, the Boros Legion's mage-priests are as respected by the innocent as they are hated by the ghosts of the guilty.",
+    "artist": "Kev Walker",
     "set": "Murders at Karlov Manor",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__lightning-helix-mkm.jpg",
     "_source": "Gold\\RW\\Lightning Helix.jpg"
@@ -1198,8 +1195,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "The migration of the cranes is believed to be a portent of coming abundance in Wakanda.",
-    "artist": "Kevin Sidharta",
+    "artist": "Mark Poole",
     "power": "0",
     "toughness": "1",
     "set": "Marvel Super Heroes Commander",
@@ -1239,8 +1235,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Don't get so caught up in the science that you forget to embrace the wonder in front of you.\"\n—Reed Richards, to Valeria Richards",
-    "artist": "Darius Zablockis",
+    "flavorText": "All seeds share a common bond, calling to each other across infinity.",
+    "artist": "Anthony Palumbo",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__cultivate-msc.jpg",
     "_source": "Green\\Cultivate.jpg"
@@ -1396,8 +1392,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Many interstellar civilizations have dumped their unwanted elements on Planet Morbus, from toxins to lowlifes.",
-    "artist": "Lucas Staniec",
+    "artist": "Jonas De Ro",
     "set": "Teenage Mutant Ninja Turtles Eternal",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__ash-barrens-tmc.jpg",
     "_source": "Lands\\Ash Barrens.jpg"
@@ -1412,7 +1407,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Daarken",
+    "artist": "Rob Alexander",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__badlands-vma.jpg",
     "_source": "Lands\\Badlands.jpg"
@@ -1427,7 +1422,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Karl Kopinski",
+    "artist": "Jesper Myrfors",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__bayou-vma.jpg",
     "_source": "Lands\\Bayou.jpg"
@@ -1442,8 +1437,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "The boggart was playfully prodding a critter when the skies darkened, then he gobbled it down with glee.",
-    "artist": "Adam Paquette",
+    "artist": "Rob Alexander",
     "set": "Lorwyn Eclipsed",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__blood-crypt-ecl.jpg",
     "_source": "Lands\\Blood Crypt.jpg"
@@ -1458,8 +1452,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "A graveyard for conquerors and conquered alike.",
-    "artist": "Bruce Brenneise",
+    "artist": "Rob Alexander",
     "set": "Modern Horizons 3",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__bloodstained-mire-mh3.jpg",
     "_source": "Lands\\Bloodstained Mire.jpg"
@@ -1474,8 +1467,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Log 1.4.778: Granove, a tropical moon teeming with endemic biota. A must see for any aspiring astrobiologist!\"\n—*Maisie's Edge Chronicles*",
-    "artist": "Constantin Marin",
+    "artist": "Rob Alexander",
     "set": "Edge of Eternities",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__breeding-pool-eoe.jpg",
     "_source": "Lands\\Breeding Pool.jpg"
@@ -1490,8 +1482,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "It's like the future's a party that these brothers just crashed . . .",
-    "artist": "Robin Olausson",
+    "artist": "Mark Tedin",
     "set": "Teenage Mutant Ninja Turtles Eternal",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__city-of-brass-tmc.jpg",
     "_source": "Lands\\City of Brass.jpg"
@@ -1536,8 +1527,8 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"I hear the sewers in Connecticut are really nice.\"\n—Michelangelo",
-    "artist": "Aenami",
+    "flavorText": "No self-respecting criminal has a basement with only one exit.",
+    "artist": "Carlos Palma Cruchaga",
     "set": "Teenage Mutant Ninja Turtles",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__escape-tunnel-tmt.jpg",
     "_source": "Lands\\Escape Tunnel.jpg"
@@ -1552,8 +1543,8 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"The mechanisms of evolution do their work upon the Savage Land, as they do everywhere. I only hasten the process.\"\n—High Evolutionary, Herbert Wyndham",
-    "artist": "Rytis Sabaliauskas",
+    "flavorText": "Every world is an organism, able to grow new lands. Some just do it faster than others.",
+    "artist": "Steven Belledin",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__evolving-wilds-msc.jpg",
     "_source": "Lands\\Evolving Wilds.jpg"
@@ -1568,8 +1559,8 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "In the Blue Area of the moon lies a garden sculpted by alien hands, where the one called the Watcher stands witness.",
-    "artist": "David Szabo",
+    "flavorText": "\"It was a strange morning. When we awoke, we found our trees transformed. We didn't know whether to water them or polish them.\"\n—Pulan, Bant orchardist",
+    "artist": "Steven Belledin",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__exotic-orchard-msc.jpg",
     "_source": "Lands\\Exotic Orchard.jpg"
@@ -1584,8 +1575,8 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Well? You coming in or what?\"\n—The One Above All",
-    "artist": "Mintautas Šukys",
+    "flavorText": "From here, the path to anywhere may be found.",
+    "artist": "Howard Lyon",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__fabled-passage-msc.jpg",
     "_source": "Lands\\Fabled Passage.jpg"
@@ -1616,8 +1607,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Once a prosperous Vantress town, now swept clean and reclaimed by the waters of the wilds.",
-    "artist": "Alexander Forssberg",
+    "artist": "Rob Alexander",
     "set": "Modern Horizons 3",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__flooded-strand-mh3.jpg",
     "_source": "Lands\\Flooded Strand.jpg"
@@ -1632,8 +1622,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Log 1.7.618: Starshadow, a relic of a culture lost to calamity. Its people were eradicated in a single day—but by what?\"\n—*Maisie's Edge Chronicles*",
-    "artist": "Rob Rey",
+    "artist": "Rob Alexander",
     "set": "Edge of Eternities",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__godless-shrine-eoe.jpg",
     "_source": "Lands\\Godless Shrine.jpg"
@@ -1648,8 +1637,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "The merrow was vending her wares when the skies darkened, then she sharply raised her prices.",
-    "artist": "Adam Paquette",
+    "artist": "Rob Alexander",
     "set": "Lorwyn Eclipsed",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__hallowed-fountain-ecl.jpg",
     "_source": "Lands\\Hallowed Fountain.jpg"
@@ -1679,8 +1667,8 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "The day is born within its branches.",
-    "artist": "Noah Bradley",
+    "flavorText": "The great leaves are resilient underfoot. Heavy steps do not bruise them, but release a sweet and spicy scent.",
+    "artist": "Michael Komarck",
     "set": "Iconic Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__horizon-canopy-ima.jpg",
     "_source": "Lands\\Horizon Canopy.jpg"
@@ -1835,8 +1823,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "The elf was disgusted by the bramble before him when the skies darkened, then he stepped closer to observe the wild beauty.",
-    "artist": "Adam Paquette",
+    "artist": "Rob Alexander",
     "set": "Lorwyn Eclipsed",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__overgrown-tomb-ecl.jpg",
     "_source": "Lands\\Overgrown Tomb.jpg"
@@ -1851,7 +1838,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Noah Bradley",
+    "artist": "Drew Tucker",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__plateau-vma.jpg",
     "_source": "Lands\\Plateau.jpg"
@@ -1866,8 +1853,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "A warped gateway that seeps toxins and malevolence into the waters around Towashi.",
-    "artist": "Chris Ostrowski",
+    "artist": "Rob Alexander",
     "set": "Modern Horizons 3",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__polluted-delta-mh3.jpg",
     "_source": "Lands\\Polluted Delta.jpg"
@@ -1945,8 +1931,8 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Gale stared into the pool and saw a stranger. The similarities were uncanny, but it was not him.",
-    "artist": "Alayna Danner",
+    "flavorText": "\"The reflection of land interests me far more than its reality.\"\n—Volrath",
+    "artist": "Adam Rex",
     "set": "Commander Legends: Battle for Baldur's Gate",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__reflecting-pool-clb.jpg",
     "_source": "Lands\\Reflecting Pool.jpg"
@@ -1961,8 +1947,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Log 2.2.119: Kiln, known for its blazing forges and ancient lava seeps. The footing may be treacherous, but the metallurgy is grand!\"\n—*Maisie's Edge Chronicles*",
-    "artist": "Titus Lunter",
+    "artist": "Rob Alexander",
     "set": "Edge of Eternities",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__sacred-foundry-eoe.jpg",
     "_source": "Lands\\Sacred Foundry.jpg"
@@ -1993,7 +1978,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Charles Urbach",
+    "artist": "Rob Alexander",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__savannah-vma.jpg",
     "_source": "Lands\\Savannah.jpg"
@@ -2023,7 +2008,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Eytan Zana",
+    "artist": "Jesper Myrfors",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__scrubland-vma.jpg",
     "_source": "Lands\\Scrubland.jpg"
@@ -2085,8 +2070,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "The flamekin was drawn toward warm laughter when the skies darkened, then she turned back to the lonely peak.",
-    "artist": "Adam Paquette",
+    "artist": "Rob Alexander",
     "set": "Lorwyn Eclipsed",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__steam-vents-ecl.jpg",
     "_source": "Lands\\Steam Vents.jpg"
@@ -2101,8 +2085,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Log 2.5.325: A newborn moon, Aqqat still churns with the fires of creation. I'm eager to see what it will become!\"\n—*Maisie's Edge Chronicles*",
-    "artist": "Bruce Brenneise",
+    "artist": "Rob Alexander",
     "set": "Edge of Eternities",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__stomping-ground-eoe.jpg",
     "_source": "Lands\\Stomping Ground.jpg"
@@ -2133,7 +2116,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Sam Burley",
+    "artist": "Rob Alexander",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__taiga-vma.jpg",
     "_source": "Lands\\Taiga.jpg"
@@ -2148,8 +2131,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "The kithkin was admiring the flowers when the skies darkened, then they ripped up the roots for the next season.",
-    "artist": "Adam Paquette",
+    "artist": "Rob Alexander",
     "set": "Lorwyn Eclipsed",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__temple-garden-ecl.jpg",
     "_source": "Lands\\Temple Garden.jpg"
@@ -2164,10 +2146,10 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"This is . . . I can't explain it. The opposite of all we know. A negative zone.\"\n—Mister Fantastic, Reed Richards",
-    "artist": "Arthur Yuan",
+    "flavorText": "Take two steps north into the unsettled future, south into the unquiet past, east into the present day, or west into the great unknown.",
+    "artist": "Dan Murayama Scott",
     "set": "Marvel Super Heroes Commander",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__terramorphic-expanse-msc.jpg",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/realcards__terramorphic-expanse-tsp.jpg",
     "_source": "Lands\\Terramorphic Expanse.jpg"
   },
   {
@@ -2195,7 +2177,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Franz Vohwinkel",
+    "artist": "Jesper Myrfors",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__tropical-island-vma.jpg",
     "_source": "Lands\\Tropical Island.jpg"
@@ -2210,7 +2192,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Lars Grant-West",
+    "artist": "Jesper Myrfors",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__tundra-vma.jpg",
     "_source": "Lands\\Tundra.jpg"
@@ -2255,7 +2237,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Cliff Childs",
+    "artist": "Rob Alexander",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__underground-sea-vma.jpg",
     "_source": "Lands\\Underground Sea.jpg"
@@ -2285,7 +2267,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "artist": "Noah Bradley",
+    "artist": "Brian Snõddy",
     "set": "Vintage Masters",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__volcanic-island-vma.jpg",
     "_source": "Lands\\Volcanic Island.jpg"
@@ -2316,8 +2298,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Log 2.9.089: Lammuat, the cemetery moon of salvage and secrets. Could be profitable for those brave enough to plumb its recesses.\"\n—*Maisie's Edge Chronicles*",
-    "artist": "Sergey Glushakov",
+    "artist": "Rob Alexander",
     "set": "Edge of Eternities",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__watery-grave-eoe.jpg",
     "_source": "Lands\\Watery Grave.jpg"
@@ -2332,8 +2313,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "An underground paradise, bright and thriving beneath the surface of Ixalan.",
-    "artist": "Alexander Forssberg",
+    "artist": "Anthony S. Waters",
     "set": "Modern Horizons 3",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__windswept-heath-mh3.jpg",
     "_source": "Lands\\Windswept Heath.jpg"
@@ -2348,8 +2328,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Home and hunting ground for Kaldheim's fearsome trolls.",
-    "artist": "Chris Ostrowski",
+    "artist": "Rob Alexander",
     "set": "Modern Horizons 3",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__wooded-foothills-mh3.jpg",
     "_source": "Lands\\Wooded Foothills.jpg"
@@ -2456,7 +2435,7 @@
     "archetypes": [
       "Control"
     ],
-    "artist": "Christopher Moeller",
+    "artist": "Sandra Everingham",
     "set": "Dominaria Remastered",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__chain-lightning-dmr.jpg",
     "_source": "Red\\Chain Lightning.jpg"
@@ -2518,6 +2497,7 @@
     "archetypes": [
       "Blink/ETB/Value"
     ],
+    "flavorText": "Blessed by Keiga, the Tide Star, Kiki-Jiki would one day master the art of duplication.",
     "artist": "Joseph Meehan",
     "power": "2",
     "toughness": "2",
@@ -2561,8 +2541,7 @@
     "archetypes": [
       "Control"
     ],
-    "flavorText": "\"I am the god of thunder, the lord of the savage lightning, and the very skies must tremble when speaks The Mighty Thor!\"",
-    "artist": "Milivoj Ćeran",
+    "artist": "Christopher Rush",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__lightning-bolt-msc.jpg",
     "_source": "Red\\Lightning Bolt.jpg"
@@ -2581,8 +2560,8 @@
     "archetypes": [
       "Prowess"
     ],
-    "flavorText": "She focused her mind on the volcano's fury, and hers erupted in kind.",
-    "artist": "Gabor Szikszai",
+    "flavorText": "The calligraphy of combat is written with strokes of sudden blood.",
+    "artist": "Steve Argyle",
     "power": "1",
     "toughness": "2",
     "set": "The Brothers' War",
@@ -2622,7 +2601,6 @@
     "archetypes": [
       "Control"
     ],
-    "flavorText": "Fire is always at the top of the food chain, and it has a big appetite.",
     "artist": "Rob Alexander",
     "set": "Modern Masters 2015",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__wildfire-mm2.jpg",
@@ -2640,7 +2618,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Clerics on both sides prayed for divine intervention to end the war. The gods didn't play favorites.",
+    "flavorText": "\"I have seen planes leveled and all life rendered to dust. It brought no pleasure, even to a heart as dark as mine.\"\n—Sorin Markov",
     "artist": "Vincent Proce",
     "set": "Foundations",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__day-of-judgment-fdn.jpg",
@@ -2678,8 +2656,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"I ain't a man any more. I'm just . . . a monster.\"\n—The Thing, Ben Grimm",
-    "artist": "Nino Is",
+    "artist": "Todd Lockwood",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__path-to-exile-msc.jpg",
     "_source": "White\\Path to Exile.jpg"
@@ -2718,8 +2695,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Gotta get that corn planted before the world ends again.\"\n—Clint Barton",
-    "artist": "Greg Smallwood",
+    "artist": "Jeff A. Menges",
     "set": "Marvel Super Heroes Commander",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__swords-to-plowshares-msc.jpg",
     "_source": "White\\Swords to Plowshares.jpg"
@@ -2736,8 +2712,8 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Thraben belongs to the living. I will not rest until it is cleansed.\"",
-    "artist": "Magali Villeneuve",
+    "flavorText": "\"Thraben is our home and I will not see it fall to this unhallowed horde.\"",
+    "artist": "Jana Schirmer & Johannes Voss",
     "power": "2",
     "toughness": "1",
     "set": "Innistrad: Crimson Vow",

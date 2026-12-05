@@ -14,8 +14,8 @@
       "Token Collection",
       "Artifacts"
     ],
-    "flavorText": "\"Ain't you heard a' honor among thieves?\"\n—Tombstone, to Anaconda",
-    "artist": "John Thacker",
+    "flavorText": "\"That's a pretty ring! Trade you my knife for it.\"",
+    "artist": "Irina Nordsol",
     "set": "Set 2",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__deadly-dispute-msc.jpg",
     "relatedTokens": [
@@ -72,8 +72,7 @@
     "archetypes": [
       "Control"
     ],
-    "flavorText": "Loki chortled. \"The trap is sprung, and Loki has achieved his most brilliant jest!\" Thor prepared a thunderous reply. \"Ribbit ribbit!\"",
-    "artist": "Filipe Pagliuso",
+    "artist": "Trevor Claxton",
     "set": "Set 2",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__chaos-warp-msc.jpg"
   },
@@ -89,8 +88,7 @@
     ],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Legend speaks of the lost coastal polis of Olantin, whose inhabitants' hubris enraged the sun god Heliod.",
-    "artist": "Willian Murai",
+    "artist": "Quinton Hoover",
     "set": "Set 2",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__wrath-of-god-cmm.jpg"
   },

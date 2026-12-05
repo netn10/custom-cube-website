@@ -134,7 +134,7 @@
     "archetypes": [
       "Storm"
     ],
-    "artist": "Volkan Baǵa",
+    "artist": "Pete Venters",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__tendrils-of-agony-vma.jpg"
   },
@@ -152,8 +152,7 @@
     "archetypes": [
       "Self-mill"
     ],
-    "flavorText": "No matter how deep you bury it, some evil refuses to stay dead.",
-    "artist": "Jehan Choo",
+    "artist": "Don Hazeltine",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__unearth-2x2.jpg"
   },
@@ -189,8 +188,8 @@
     "archetypes": [
       "Storm"
     ],
-    "flavorText": "\"I beat you all before and I'll do it again!\"\n—Toph",
-    "artist": "Maël Ollivier-Henry",
+    "flavorText": "\"Nobody asked you to butt in, Jace. But thanks.\"\n—Chandra Nalaar",
+    "artist": "Eric Deschamps",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__dramatic-reversal-tle.jpg"
   },
@@ -257,8 +256,8 @@
     "archetypes": [
       "Control"
     ],
-    "flavorText": "\"Not just any floriculturist can grow this caliber of nightbloom. We're looking for a rooftop hothouse with quite particular conditions.\"\n—Dr. A of the Foundway Associates",
-    "artist": "Dmitry Burmak",
+    "flavorText": "A power vacuum for the Azorius. A keepsake for Vraska.",
+    "artist": "Seb McKinnon",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__assassin-s-trophy-soc.jpg"
   },
@@ -424,7 +423,7 @@
     "archetypes": [
       "Broken Cipher"
     ],
-    "artist": "Dmitry Burmak",
+    "artist": "Tomasz Jedruszek",
     "power": "5",
     "toughness": "4",
     "set": "Set 4",
@@ -465,7 +464,7 @@
     "archetypes": [
       "Storm"
     ],
-    "artist": "Alix Branwyn",
+    "artist": "Wenfei Ye",
     "power": "3",
     "toughness": "3",
     "set": "Set 4",
@@ -640,8 +639,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "Gamma radiation destroys all it touches, save for an unlucky few.",
-    "artist": "Arthur Yuan",
+    "artist": "Titus Lunter",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__canyon-slough-msc.jpg"
   },
@@ -670,7 +668,6 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"I was baptized in gamma radiation and reborn into greatness.\"\n—Leader, Samuel Sterns",
     "artist": "Jonas De Ro",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__fetid-pools-msc.jpg"
@@ -685,8 +682,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"O beautiful for spacious skies, for amber waves of grain.\"\n—\"America the Beautiful\"",
-    "artist": "Milivoj Ćeran",
+    "artist": "Jonas De Ro",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__irrigated-farmland-msc.jpg"
   },
@@ -700,8 +696,7 @@
     "colors": [],
     "custom": false,
     "archetypes": [],
-    "flavorText": "\"Just because you have ravaged your natural resources and paved over your forests, do not think we have made the same mistake.\"\n—King T'Chaka, to the United Nations",
-    "artist": "Josu Hernaiz",
+    "artist": "Christine Choi",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__scattered-groves-msc.jpg"
   },
@@ -752,8 +747,8 @@
     "archetypes": [
       "Control"
     ],
-    "flavorText": "\"In my younger days, I would meticulously catalog all the terrors I encountered. These days, I mostly just kill them with fire.\"\n—Rip, spawn hunter",
-    "artist": "Néstor Ossandón Leal",
+    "flavorText": "\"Leaves more room for the big ones to fight in, you know.\"\n—Jaya Ballard, Task Mage",
+    "artist": "Pat Lewis",
     "set": "Set 4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art/realcards__pyroclasm-dsk.jpg"
   },
@@ -4348,12 +4343,12 @@
     ],
     "power": "4",
     "toughness": "3",
-    "artist": "Dall-E 3",
+    "artist": "ChatGPT Images 2.6",
     "relatedTokens": [
       "Young Pyromancer"
     ],
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__red__pyromancer-e2-80-99s-20mentor--wm2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__red__pyromancer-s-mentor--chatgpt-images-2-6.png"
   },
   {
     "id": "raga-van-nimble-pilferer-fb4",
@@ -4907,10 +4902,10 @@
     "power": "5",
     "toughness": "5",
     "facedown": true,
-    "artist": "ChatGPT o4",
+    "artist": "Kosei Wano",
     "relatedFace": "Ravnica's Last Resort",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/forth-batch__white__parhelion-20iii--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__white__parhelion-iii--kosei-wano.png"
   },
   {
     "id": "radiant-multi-striker-fb4",
@@ -4947,10 +4942,10 @@
       "Vehicles"
     ],
     "loyalty": "5",
-    "artist": "ChatGPT o4",
+    "artist": "Kosei Wano",
     "relatedFace": "Parhelion III",
     "set": "Set 4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/forth-batch__white__ravnica-e2-80-99s-20last-20resort--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/forth-batch__white__ravnica-s-last-resort--kosei-wano.png"
   },
   {
     "id": "sancitifier-of-lost-media-fb4",

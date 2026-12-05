@@ -1354,7 +1354,7 @@
     "manaCost": "{3}{U}",
     "type": "Instant",
     "rarity": "Rare",
-    "text": "Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle your library.",
+    "text": "Search your library for up to four cards with different names and reveal them. Target opponent chooses two of those cards. Put the chosen cards into your graveyard and the rest into your hand. Then shuffle.",
     "colors": [
       "U"
     ],
