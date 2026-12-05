@@ -2014,7 +2014,7 @@
     "id": "mardu-phoenix-blessed-sb6",
     "name": "Mardu Phoenix-Blessed",
     "manaCost": "{W}{W}",
-    "type": "Creature — Human Warrior",
+    "type": "Creature — Human Bard",
     "rarity": "Rare",
     "text": "Flying\nDash {1}{R}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)\nWhen this creature enters or is put into your hand from the battlefield, surveil 1.\nYou may cast this card from your graveyard using its dash ability.",
     "colors": [
@@ -2027,9 +2027,9 @@
     "set": "Set 6",
     "power": "3",
     "toughness": "1",
-    "artist": "ChatGPT Images 2.0",
+    "artist": "Li Kun (李坤)",
     "_supersedes": "mardu-phoenix-blessed-fb1",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__mardu-phoenix-blessed--wm2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__mardu-phoenix-blessed--li-kun-2.png"
   },
   {
     "id": "memorium-preservation-program-sb6",
@@ -3017,11 +3017,11 @@
   },
   {
     "id": "straight-up-fire-sb6",
-    "name": "Straight Up Fire",
+    "name": "Spitting Fire",
     "manaCost": "{1}{R}",
     "type": "Instant",
     "rarity": "Uncommon",
-    "text": "Straight Up Fire deals 2 damage to target player for each spell they have on the stack.",
+    "text": "Spitting Fire deals 2 damage to target player for each spell they have on the stack.",
     "colors": [
       "R"
     ],
@@ -3029,11 +3029,11 @@
     "archetypes": [
       "Storm"
     ],
-    "set": "Set 6",
+    "set": "Set 1",
     "flavorText": "Packing crowds and packing heat.",
-    "artist": "Imagen 2",
+    "artist": "ShitpostRock",
     "_supersedes": "straight-up-fire-fb1",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/sixth-batch__cards__straight-up-fire.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__spitting-fire--shitpostrock.png"
   },
   {
     "id": "surveillance-state-sb6",
@@ -4745,5 +4745,30 @@
     "set": "Set 6",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__green__thalada-queen-of-beasts.png",
     "_supersedes": "thaldrin-the-rune-bearer-fb4"
+  },
+  {
+    "id": "ondori-shogun-sb6",
+    "name": "Ondori Shogun",
+    "manaCost": "{5}{R}{R}",
+    "type": "Creature — Bird Samurai Noble",
+    "rarity": "Rare",
+    "text": "Trample, haste\nWhenever this creature attacks alone, mill cards until you mill an enchantment card. Create a tapped Treasure token for each card milled this way, then put that enchantment card into your hand.\nChannel — {2}{R}, Discard this card: You become the monarch.",
+    "colors": [
+      "R"
+    ],
+    "custom": true,
+    "archetypes": [
+      "Self-mill",
+      "Token Collection"
+    ],
+    "set": "Set 6",
+    "power": "5",
+    "toughness": "5",
+    "artist": "BYON",
+    "relatedTokens": [
+      "Treasure"
+    ],
+    "_supersedes": "regal-rooster-fb4",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__ondori-shogun--byon.png"
   }
 ]
