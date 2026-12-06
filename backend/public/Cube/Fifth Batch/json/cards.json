@@ -1211,7 +1211,7 @@
     "manaCost": "{1}",
     "type": "Artifact — Vehicle Mount",
     "rarity": "Rare",
-    "text": "Whenever this Vehicle attacks while saddled, create a Golden Egg token. (It’s an artifact Food with “When this token enters, draw a card,” “{1}, {T}, Sacrifice this token: Add one mana of any color,” and “{2}, {T}, Sacrifice this token: You gain 3 life.”)\nCrew 1\nSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+    "text": "Whenever this Vehicle attacks while saddled, create a Golden Egg token.\nCrew 1\nSaddle 1 (Tap any number of other creatures you control with total power 1 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
     "colors": [],
     "custom": true,
     "archetypes": [
@@ -1219,13 +1219,13 @@
     ],
     "power": "3",
     "toughness": "3",
-    "artist": "ChatGPT o4",
+    "artist": "Mike Knell (Edited by me)",
     "relatedTokens": [
       "Golden Egg"
     ],
     "_supersedes": "gooser-cruiser-fb4",
     "set": "Set 5",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__remake__gooser-cruiser--wm2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__remake__gooser-cruiser--mike-knell-eggs.png"
   },
   {
     "id": "kroliz-conspiracy-nut-fb5",
@@ -1250,7 +1250,7 @@
   },
   {
     "id": "l-l-m-genius-prompter-fb5",
-    "name": "L.L.M, Genius Prompter",
+    "name": "Kotodama, Zero-Shot Maverick",
     "manaCost": "{1}{U}{R}",
     "type": "Legendary Artifact Creature — Cyborg Rogue",
     "rarity": "Rare",
@@ -1263,14 +1263,14 @@
     "archetypes": [],
     "power": "2",
     "toughness": "2",
-    "artist": "Artful Journey",
+    "artist": "Xianglong Wang",
     "relatedTokens": [
       "Prompt"
     ],
     "_supersedes": "llm-genius-prompter-sb2",
     "prompt": "Give my companion from Magic the Gathering exactly one custom companion condition",
     "set": "Set 5",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/fifth-batch__remake__l.l.m-2c-20genius-20prompter--r2--full.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__remake__kotodama-zero-shot-maverick--xianglong-wang.png"
   },
   {
     "id": "let-the-aether-flow-fb5",
