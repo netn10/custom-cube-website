@@ -4770,5 +4770,28 @@
     ],
     "_supersedes": "regal-rooster-fb4",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__ondori-shogun--byon.png"
+  },
+  {
+    "id": "what-nature-giveth-sb6",
+    "name": "What Nature Giveth",
+    "manaCost": "{4}{G}{G}",
+    "type": "Sorcery",
+    "rarity": "Rare",
+    "text": "Exile all noncreature, nonland permanents. For each permanent exiled this way, its controller creates a 1/1 green Forest Dryad land creature token. (It’s affected by summoning sickness.)",
+    "colors": [
+      "G"
+    ],
+    "custom": true,
+    "archetypes": [
+      "Control"
+    ],
+    "flavorText": "Nature taketh away.",
+    "set": "Set 6",
+    "artist": "OrchidofAntinous",
+    "relatedTokens": [
+      "1/1 green Forest Dryad"
+    ],
+    "_supersedes": "what-nature-giveth-tb3",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__what-nature-giveth--orchidofantinous.png"
   }
 ]
