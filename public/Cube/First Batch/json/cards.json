@@ -3304,9 +3304,9 @@
   },
   {
     "id": "ninja-of-starry-nights-fb1",
-    "name": "Ninja of Starry Nights",
+    "name": "Ninjas of Starry Nights",
     "manaCost": "{2}{U}",
-    "type": "Enchantment Creature — Spirit Ninja",
+    "type": "Enchantment Creature — Shadow Ninja",
     "rarity": "Rare",
     "text": "Ninjutsu {3}{B} ({3}{B}, Return an unblocked attacker you control to hand: Put this card onto the battlefield from your hand tapped and attacking.)\nFlying\nWhenever this creature deals combat damage to a player, exile target instant or sorcery card from a graveyard. Until end of turn, you may cast it. A spell cast this way gains cipher. If this creature entered this turn, you may pay life equal to its mana value rather than pay its mana cost.",
     "colors": [
@@ -3318,9 +3318,9 @@
     ],
     "power": "3",
     "toughness": "2",
-    "artist": "ChatGPT",
+    "artist": "VlaDesign",
     "set": "Set 1",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-2/first-batch__blue__ninja-20of-20starry-20nights--r2.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/first-batch__blue__ninjas-of-starry-nights--vladesign.png"
   },
   {
     "id": "nivix-data-collector-fb1",
