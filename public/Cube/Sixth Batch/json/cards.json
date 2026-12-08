@@ -4793,5 +4793,21 @@
     ],
     "_supersedes": "what-nature-giveth-tb3",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__what-nature-giveth--orchidofantinous.png"
+  },
+  {
+    "id": "hall-of-shame-sb6",
+    "name": "Echo Chamber // Hall of Shame",
+    "type": "Enchantment — Room",
+    "rarity": "Rare",
+    "text": "(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\nEcho Chamber {2}{U}\nCreatures can't attack. Any player may pay {1} for each enchantment you control for that player to ignore this effect until end of turn.\n{3}: Lock this door and unlock the other door. Any player may activate this ability.\nHall of Shame {2}{U}\nPlayers can't draw cards. Any player may pay {1} for each enchantment you control for that player to ignore this effect until end of turn.\n{3}: Lock this door and unlock the other door. Any player may activate this ability.",
+    "colors": [
+      "U"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "set": "Set 6",
+    "artist": "Edvard Munch",
+    "_supersedes": "hall-of-shame-tb3",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__echo-chamber-hall-of-shame--munch.png"
   }
 ]
