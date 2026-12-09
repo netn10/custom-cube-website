@@ -4809,5 +4809,35 @@
     "artist": "Edvard Munch",
     "_supersedes": "hall-of-shame-tb3",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__echo-chamber-hall-of-shame--munch.png"
+  },
+  {
+    "id": "shila-mother-of-the-blood-war-sb6",
+    "name": "Shila, Mother of the Blood War",
+    "manaCost": "{4}{B}{R}{G}",
+    "type": "Legendary Creature — Giant Warrior",
+    "rarity": "Mythic Rare",
+    "text": "When Shila enters, create a token that’s a copy of each of the following: Sword of Sinew and Steel, Sword of Feast and Famine, and Sword of Forge and Frontier. Attach each of them to Shila.",
+    "colors": [
+      "B",
+      "R",
+      "G"
+    ],
+    "custom": true,
+    "archetypes": [
+      "Artifacts",
+      "Token Collection"
+    ],
+    "set": "Set 6",
+    "flavorText": "“A great war is a great song, and thus it must be practiced as such.”",
+    "power": "4",
+    "toughness": "4",
+    "artist": "Mykhailo Synelnikov",
+    "relatedTokens": [
+      "Sword of Sinew and Steel",
+      "Sword of Feast and Famine",
+      "Sword of Forge and Frontier"
+    ],
+    "_supersedes": "sangrite-feeding-nexus-fb1",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__shila-mother-of-the-blood-war--synelnikov.png"
   }
 ]
