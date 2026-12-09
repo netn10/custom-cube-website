@@ -748,7 +748,7 @@
     "manaCost": "{3}{G}{U}",
     "type": "Creature — Dinosaur Ninja",
     "rarity": "Rare",
-    "text": "Prowess\nWhenever you cast a noncreature spell while this creature is attacking, choose one —\n• Tap target creature and put a stun counter on it. (If it would become untapped, remove a stun counter from it instead.)\n• Untap target creature and put a +1/+1 counter on it.",
+    "text": "Prowess\nWhenever you cast a noncreature spell while this creature is attacking, choose one —\n• Tap target creature and put a stun counter on it.\n• Untap target creature and put a +1/+1 counter on it.",
     "colors": [
       "G",
       "U"
@@ -759,10 +759,10 @@
     ],
     "power": "4",
     "toughness": "4",
-    "flavorText": "The Wiseneds manipulate the world so the Extinction will occur. Some prefer to do it from above.",
-    "artist": "ChatGPT Images 2.6",
+    "flavorText": "The Wiseneds manipulated the world so the Extinction will occur... or so the legends say.",
+    "artist": "Kyoung Hwan Kim (Edited by me)",
     "set": "Set 5",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__gold__wisened-20stomper--onedivider.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/fifth-batch__gold__wisened-stomper--kyoung-hwan-kim.png"
   },
   {
     "id": "earthbending-mastery-fb5",
