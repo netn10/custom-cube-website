@@ -1981,12 +1981,13 @@
     "archetypes": [
       "Control"
     ],
+    "artist": "ChatGPT Images 2.6",
     "set": "Set 6",
     "flavorText": "She escaped the cold Simic lab—hungry, sad, but lucky to find the Gruul Clans, where food was plenty and she was worshipped as she deserved.",
     "power": "3",
     "toughness": "3",
     "_supersedes": "maakian-nodorog-fb4",
-    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__maakian-nodorog--blank-art.png"
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__maakian-nodorog--pixel-art.png"
   },
   {
     "id": "magecaster-page-sb6",
