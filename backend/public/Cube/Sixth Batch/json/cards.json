@@ -4840,5 +4840,38 @@
     ],
     "_supersedes": "sangrite-feeding-nexus-fb1",
     "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__cards__shila-mother-of-the-blood-war--synelnikov.png"
+  },
+  {
+    "id": "prettify-sb6",
+    "name": "Prettify",
+    "manaCost": "{G}{G}",
+    "type": "Enchantment — Aura",
+    "rarity": "Rare",
+    "text": "Enchant permanent you don’t control\nEnchanted permanent is a colorless 1/1 Druid creature with “{T}: Add one mana of any color” and loses all other card types and abilities.",
+    "colors": [
+      "G"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "flavorText": "The Imperfects bicker over all things, save one: a boggart calls for every hand.",
+    "artist": "Omar Rayyan",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__green__prettify.png"
+  },
+  {
+    "id": "reshape-your-surroundings-sb6",
+    "name": "Reshape Your Surroundings",
+    "manaCost": "{1}{U}{U}",
+    "type": "Enchantment",
+    "rarity": "Rare",
+    "text": "At the beginning of your upkeep, earthbend 1. Then you may have that land become a copy of up to one other target creature until end of turn, except it’s a land in addition to its other types. (Target land you control becomes a 0/0 creature with haste that’s still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)",
+    "colors": [
+      "U"
+    ],
+    "custom": true,
+    "archetypes": [],
+    "artist": "Unkown",
+    "set": "Set 6",
+    "imageUrl": "https://github.com/netn10/custom-cube-website/releases/download/cube-art-3/sixth-batch__blue__reshape-your-surroundings.png"
   }
 ]
