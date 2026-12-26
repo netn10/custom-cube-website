@@ -676,6 +676,23 @@ def _color_matches(card_colors, colors, color_match):
     return any(conds) if len(conds) > 1 else conds[0]
 
 
+def rarity_rank(rarity):
+    """Return a number that puts rarities in order: lower numbers sort first"""
+    return {"Common": 0, "Uncommon": 1, "Rare": 2, "Mythic Rare": 3, "Special": 4}.get(rarity, 0)
+
+
+def _sort_cards(cards, sort_by, sort_dir):
+    """Sort a list of cards in place by one or more comma-separated fields."""
+    fields = [f for f in (sort_by.split(",") if sort_by else ["name"]) if f]
+    dirs = sort_dir.split(",") if sort_dir else []
+    for i, f in reversed(list(enumerate(fields))):  # stable multi-key sort
+        reverse = i < len(dirs) and dirs[i].lower() == "desc"
+        if f == "rarity":
+            cards.sort(key=lambda c: rarity_rank(c.get("rarity")), reverse=reverse)
+        else:
+            cards.sort(key=lambda c: str(c.get(f, "")).lower(), reverse=reverse)
+
+
 def _historic_mode_fallback(name_pattern, body_search, colors, color_match, card_type,
                             custom, include_facedown, has_history, sort_by,
                             sort_dir, sets_to_include, skip, limit):
@@ -728,11 +745,7 @@ def _historic_mode_fallback(name_pattern, body_search, colors, color_match, card
                and _color_matches(r.get("colors"), colors, color_match)]
     total = len(results)
 
-    fields = [f for f in (sort_by.split(",") if sort_by else ["name"]) if f]
-    dirs = sort_dir.split(",") if sort_dir else []
-    for i, f in reversed(list(enumerate(fields))):  # stable multi-key sort
-        reverse = i < len(dirs) and dirs[i].lower() == "desc"
-        results.sort(key=lambda r: str(r.get(f, "")).lower(), reverse=reverse)
+    _sort_cards(results, sort_by, sort_dir)
 
     return results[skip:skip + limit], total
 
@@ -1217,8 +1230,13 @@ def get_cards_internal(search, exact_name, body_search, colors, color_match, exc
 
         # Execute query with sorting
         try:
+            if "rarity" in sort_fields:
+                # The database can only sort rarity alphabetically, so sort here
+                cursor = list(db.cards.find(final_query))
+                _sort_cards(cursor, sort_by, sort_dir)
+                cursor = cursor[skip:skip + limit] if limit else cursor[skip:]
             # Make sure we have a valid sort specification
-            if sort_spec:
+            elif sort_spec:
                 cursor = db.cards.find(final_query).sort(sort_spec).skip(skip).limit(limit)
             else:
                 # Default sort by name if no valid sort fields
@@ -1709,6 +1727,7 @@ def get_draft_pack():
         # Convert ObjectIds to strings
         for card in all_cards:
             card["id"] = str(card.pop("_id"))
+            card["cmc"] = mana_value(card.get("manaCost"))
 
         # Ensure we have enough cards
         if len(all_cards) < 15:
@@ -1748,6 +1767,7 @@ def get_multiple_draft_packs():
         # Convert ObjectIds to strings
         for card in all_cards:
             card["id"] = str(card.pop("_id"))
+            card["cmc"] = mana_value(card.get("manaCost"))
 
         # Calculate total cards needed (15 cards per pack)
         total_cards_needed = count * 15
@@ -1779,6 +1799,22 @@ def get_multiple_draft_packs():
     except Exception as e:
         logging.error(f"Error generating multiple draft packs: {str(e)}")
         return jsonify({"error": str(e)}), 500
+
+
+def mana_value(mana_cost):
+    """Return the total mana value of a cost string, e.g. '{2}{W/U}{B}' -> 4"""
+    # '{2}{W/U}{B}' -> ['2', 'W/U', 'B']
+    symbols = re.findall(r"\{([^}]*)\}", mana_cost or "")
+    variable_symbols = ['X', 'Y']
+    total = 0   
+    for symbol in symbols:
+        if symbol.isdigit():
+            total += int(symbol)
+        elif symbol in variable_symbols:
+            total += 0  # X and Y are variable, count as 0 for mana value
+        else:
+            total += 1  # Each colored or hybrid symbol counts as 1
+    return total
 
 
 def _parse_power_toughness(power_val, toughness_val):
@@ -1815,10 +1851,6 @@ def _calculate_base_score(card):
             
     elif "Instant" in card_type or "Sorcery" in card_type:
         score += 4  # Spells are good but not as essential as creatures
-    
-    # Bonus for rarity
-    rarity_bonus = {"Common": 0, "Uncommon": 1, "Rare": 2, "Mythic Rare": 3}
-    score += rarity_bonus.get(card.get("rarity", "Common"), 0)
     
     return score
 
@@ -3015,10 +3047,9 @@ def is_land(card):
 
 def is_basic_land(card):
     """Check if a card is a basic land"""
-    type_line = card.get('type', '').lower()
     name = card.get('name', '').lower()
     basic_names = ['plains', 'island', 'swamp', 'mountain', 'forest']
-    return 'basic' in type_line or any(basic in name for basic in basic_names)
+    return name in basic_names
 
 def select_deck_spells(non_lands, primary_colors, non_basic_lands):
     """Select 22-24 non-land cards for the deck"""
