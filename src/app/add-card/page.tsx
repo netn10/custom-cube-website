@@ -49,7 +49,7 @@ export default function AddCard(): JSX.Element {
   const [successMessage, setSuccessMessage] = useState('');
 
   const colorOptions = ['W', 'U', 'B', 'R', 'G'];
-  const rarityOptions = ['Common', 'Uncommon', 'Rare', 'Mythic'];
+  const rarityOptions = ['Common', 'Uncommon', 'Rare', 'Mythic Rare', 'Special'];
   
   // Add state for image upload and ChatGPT result
   const [uploadedImage, setUploadedImage] = useState<File | null>(null);
