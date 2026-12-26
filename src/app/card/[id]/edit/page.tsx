@@ -30,7 +30,7 @@ export default function EditCardPage(): JSX.Element {
   const [jsonError, setJsonError] = useState('');
   
   const colorOptions = ['W', 'U', 'B', 'R', 'G'];
-  const rarityOptions = ['Common', 'Uncommon', 'Rare', 'Mythic'];
+  const rarityOptions = ['Common', 'Uncommon', 'Rare', 'Mythic Rare', 'Special'];
 
   // Initialize form data with empty values
   const [formData, setFormData] = useState<Card>({
