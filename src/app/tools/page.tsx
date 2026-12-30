@@ -394,17 +394,18 @@ function DraftSimulator() {
         
         if (botPack.length > 0) {
           let botCard;
+          let apiBotColors: string[] | undefined;
           
           try {
             // Use the API to get an intelligent bot pick based on the bot's current strategy
             const pickResponse = await getBotDraftPick({
               availableCards: botPack,
-              botColors: bot.colors,
-              packNumber,
-              pickNumber
+              // Only what the scoring needs, to keep the request small
+              botPicks: bot.picks.map((pick: any) => ({ colors: pick.colors, archetypes: pick.archetypes }))
             });
             
-            botCard = pickResponse.card || botPack[0];
+            botCard = pickResponse.pickedCard || botPack[0];
+            apiBotColors = pickResponse.botColors;
           } catch (error) {
             console.warn('Error getting bot pick from API, falling back to local strategy:', error);
             
@@ -413,10 +414,10 @@ function DraftSimulator() {
           }
           
           // Update bot's colors based on the pick and existing strategy
-          let updatedBotColors = [...bot.colors];
+          let updatedBotColors = apiBotColors ?? [...bot.colors];
           
-          // Early picks (first 3-5 picks) establish the bot's color identity
-          if (packNumber === 1 && pickNumber <= 5) {
+          // Local fallback only: early picks (first 3-5 picks) establish the bot's color identity
+          if (!apiBotColors && packNumber === 1 && pickNumber <= 5) {
             if (botCard.colors && botCard.colors.length > 0) {
               // For early picks, if the card is colored, adjust the bot's color preference
               if (updatedBotColors.length === 0) {

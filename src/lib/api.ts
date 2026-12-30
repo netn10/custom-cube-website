@@ -493,10 +493,8 @@ export async function addToken(tokenData: Partial<Token>, token: string): Promis
 // Draft API
 export async function getBotDraftPick(params: {
   availableCards: any[];
-  botColors: string[];
-  packNumber: number;
-  pickNumber: number;
-}): Promise<any> {
+  botPicks: { colors?: string[]; archetypes?: string[] }[];
+}): Promise<{ pickedCard: any; botColors: string[] }> {
   return fetchFromAPI('/draft/bot-pick', {
     method: 'POST',
     body: JSON.stringify(params),

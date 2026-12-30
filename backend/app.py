@@ -1817,99 +1817,69 @@ def mana_value(mana_cost):
     return total
 
 
-def _parse_power_toughness(power_val, toughness_val):
-    """Parse power and toughness values, handling special cases like '*'"""
-    try:
-        power = int(power_val) if power_val and power_val != '*' else 0
-    except (ValueError, TypeError):
-        power = 0
-        
-    try:
-        toughness = int(toughness_val) if toughness_val and toughness_val != '*' else 0
-    except (ValueError, TypeError):
-        toughness = 0
-        
-    return power, toughness
+def _pick_colors(picks):
+    """Count how many of a bot's picks use each color, e.g. {'U': 6, 'R': 4}"""
+    counts = {}
+    for pick in picks:
+        for color in pick.get("colors") or []:
+            counts[color] = counts.get(color, 0) + 1
+    return counts
 
-def _calculate_base_score(card):
-    """Calculate base score for a card based on type and stats"""
-    score = 0
-    card_type = card.get("type", "")
-    
-    if "Creature" in card_type:
-        score += 5  # Creatures are important
-        
-        power_val = card.get("power", "0")
-        toughness_val = card.get("toughness", "0")
-        power, toughness = _parse_power_toughness(power_val, toughness_val)
-        
-        # Cards with '*' in power/toughness are often powerful
-        if power_val == '*' or toughness_val == '*':
-            score += 3
-        else:
-            score += min(power + toughness, 8) / 2
-            
-    elif "Instant" in card_type or "Sorcery" in card_type:
-        score += 4  # Spells are good but not as essential as creatures
-    
-    return score
 
-def _calculate_color_score(card, bot_colors, pick_number):
-    """Calculate color preference score for a card"""
-    score = 0
-    card_colors = card.get("colors", [])
-    
-    if not bot_colors:
-        return score
-    
-    matching_colors = len(set(card_colors) & set(bot_colors))
-    
-    if matching_colors > 0:
-        # Bonus for color match, higher in later picks
-        color_bonus = matching_colors * (1 + (pick_number / 5))
-        score += color_bonus
-    elif len(card_colors) == 0:
-        # Colorless cards are always playable
-        score += 1
-    else:
-        # Penalty for off-color cards, higher in later picks
-        score -= min(pick_number / 3, 3)
-    
-    return score
+def _color_fit(card, picks):
+    """How well a card's colors match the bot's picks: 0 (not at all) to 1 (perfectly)"""
+    card_colors = card.get("colors") or []
+    if not card_colors:
+        return 0.5  # Colorless cards go in any deck, but aren't a reason to pick a color
 
-def _score_card(card, bot_colors, pack_number, pick_number):
-    """Score a single card for bot drafting"""
-    score = _calculate_base_score(card)
-    score += _calculate_color_score(card, bot_colors, pick_number)
-    
-    # Early picks favor strong cards regardless of color
-    if pack_number == 1 and pick_number <= 3:
-        score += 2
-    
-    # Add some randomness to simulate different bot preferences
-    score += random.uniform(0, 2)
-    
-    return score
+    counts = _pick_colors(picks)
+    if not counts:
+        return 0
+    # A card needs all of its colors, so its weakest color decides
+    return min(counts.get(color, 0) for color in card_colors) / max(counts.values())
+
+
+def _archetype_fit(card, picks):
+    """How well a card's archetypes match the bot's picks: 0 (not at all) to 1 (perfectly)"""
+    archetypes_of_card = card.get("archetypes") or []
+    all_picks_archetypes = []
+    for pick in picks:
+        all_picks_archetypes.extend(pick.get("archetypes") or [])
+
+    if not archetypes_of_card or not all_picks_archetypes:
+        return 0
+
+    biggest_count = max(all_picks_archetypes.count(name) for name in all_picks_archetypes)
+    card_count = max(all_picks_archetypes.count(name) for name in archetypes_of_card)
+    return card_count / biggest_count
+
+
+def _score_card(card, picks):
+    """Score a card for a bot by how well it fits the cards the bot already has"""
+    # Stay open early on, be fully committed after 10 picks
+    commitment = min(len(picks) / 10, 1)
+    fit = 10 * _color_fit(card, picks) + 10 * _archetype_fit(card, picks)
+
+    # Some randomness so bots start in different places and don't all draft alike
+    return commitment * fit + random.uniform(0, 2)
 
 @app.route("/api/draft/bot-pick", methods=["POST"])
 def bot_draft_pick():
-    """Make a bot draft pick based on card evaluation and color preferences"""
+    """Pick the card that best fits the colors and archetypes a bot already has"""
     try:
         data = request.json
         if not data:
             return jsonify({"error": "No JSON data received"}), 400
 
         available_cards = data.get("availableCards", [])
-        bot_colors = data.get("botColors", [])
-        pack_number = data.get("packNumber", 1)
-        pick_number = data.get("pickNumber", 1)
+        picks = data.get("botPicks") or []
 
         if not available_cards:
             return jsonify({"error": "No cards available"}), 400
 
         # Score all available cards
         scored_cards = [
-            {"card": card, "score": _score_card(card, bot_colors, pack_number, pick_number)}
+            {"card": card, "score": _score_card(card, picks)}
             for card in available_cards
         ]
 
@@ -1917,10 +1887,9 @@ def bot_draft_pick():
         scored_cards.sort(key=lambda x: x["score"], reverse=True)
         picked_card = scored_cards[0]["card"]
 
-        # Set bot colors based on early picks if not already set
-        if (not bot_colors and pack_number == 1 and pick_number <= 2 
-            and picked_card.get("colors")):
-            bot_colors = picked_card.get("colors")
+        # The bot's colors are the two it has picked most
+        counts = _pick_colors(picks + [picked_card])
+        bot_colors = sorted(counts, key=counts.get, reverse=True)[:2]
 
         return jsonify({"pickedCard": picked_card, "botColors": bot_colors})
     except Exception as e:
@@ -2996,8 +2965,7 @@ def build_deck(card_pool, draft_id=None, bot_id=None):
     # Separate lands and non-lands
     lands = [card for card in card_pool if is_land(card)]
     non_lands = [card for card in card_pool if not is_land(card)]
-    non_basic_lands = [card for card in lands if not is_basic_land(card)]
-    
+
     # Determine primary colors from non-land cards
     color_counts = {}
     for card in non_lands:
@@ -3011,6 +2979,18 @@ def build_deck(card_pool, draft_id=None, bot_id=None):
     # If no clear colors, default to most common
     if not primary_colors and sorted_colors:
         primary_colors = [sorted_colors[0][0]]
+    
+    # Only play the drafted lands that help cast the bot's colors
+    non_basic_lands = [
+        card for card in lands
+        if not is_basic_land(card) and land_colors(card) and land_fits(card, primary_colors)
+    ]
+
+    # A colorless land makes casting spells harder, so play one only when
+    # at least two other lands already help with the bot's colors
+    colorless_lands = [card for card in lands if not land_colors(card)]
+    if len(non_basic_lands) >= 2:
+        non_basic_lands += colorless_lands[:1]
     
     # Select 22-24 non-land cards (prefer cards in primary colors)
     selected_non_lands = select_deck_spells(non_lands, primary_colors, non_basic_lands)
@@ -3028,8 +3008,7 @@ def build_deck(card_pool, draft_id=None, bot_id=None):
     full_deck = selected_non_lands + deck_lands
     
     # Calculate sideboard (cards not in the main deck)
-    all_non_lands = [card for card in card_pool if not is_land(card)]
-    sideboard = [card for card in all_non_lands if card not in selected_non_lands]
+    sideboard = [card for card in card_pool if card not in full_deck]
     
     return {
         'bot_id': str(bot_id) if bot_id else 'unknown',
@@ -3050,6 +3029,31 @@ def is_basic_land(card):
     name = card.get('name', '').lower()
     basic_names = ['plains', 'island', 'swamp', 'mountain', 'forest']
     return name in basic_names
+
+def land_colors(land):
+    """The colors of mana a land can make or fetch, like ['W', 'U']"""
+    text = land.get('text') or ''
+    if re.search(r'any (one )?(color|type)|basic land card', text):
+        return ['W', 'U', 'B', 'R', 'G']
+
+    made = ' '.join(re.findall(r'[Aa]dd ([^.]*)', text))
+    fetched = ' '.join(re.findall(r'[Ss]earch your library for ([^.]*?) card', text))
+    land_types = f"{land.get('type', '')} {fetched}"
+    basics = {'W': 'Plains', 'U': 'Island', 'B': 'Swamp', 'R': 'Mountain', 'G': 'Forest'}
+    return [
+        color for color, basic in basics.items()
+        if f'{{{color}}}' in made or re.search(rf'\b{basic}\b', land_types)
+    ]
+
+def land_fits(land, primary_colors):
+    """Should a bot with these colors play this land? True or False"""
+    count = 0
+    for color in land_colors(land):
+        if color in primary_colors:
+            count = count+1
+    if count == len(primary_colors):
+        return True
+    return False
 
 def select_deck_spells(non_lands, primary_colors, non_basic_lands):
     """Select 22-24 non-land cards for the deck"""
