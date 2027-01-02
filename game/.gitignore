@@ -1,0 +1,6 @@
+node_modules
+data/images
+# Only the card ratings and the bot in use are kept
+bot/trained/*
+!bot/trained/ratings.json
+!bot/trained/best.json

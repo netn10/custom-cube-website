@@ -9,6 +9,7 @@ import { useAuth } from '@/contexts/AuthContext';
 
 const navLinks = [
   { name: 'Home', path: '/' },
+  { name: 'Play', path: '/play' },
   { name: 'Cube List', path: '/cube-list' },
   { name: 'Archetypes', path: '/archetypes' },
   { name: 'Tokens', path: '/tokens' },

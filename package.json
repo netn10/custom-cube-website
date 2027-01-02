@@ -8,10 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "export": "next export",
-    "heroku-postbuild": "npm run build"
+    "heroku-postbuild": "npm run build && npm ci --prefix game --omit=dev"
   },
   "engines": {
-    "node": "18.x"
+    "node": "22.x"
   },
   "dependencies": {
     "autoprefixer": "^10.4.16",

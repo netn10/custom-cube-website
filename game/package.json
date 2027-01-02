@@ -1,0 +1,23 @@
+{
+  "name": "cube-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rules engine, bots and game server for playing the cube online",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "cards": "node scripts/build-cards.ts",
+    "test": "node --test test/*.test.ts",
+    "images": "node scripts/images.ts",
+    "start": "node server/main.ts"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.2"
+  }
+}
