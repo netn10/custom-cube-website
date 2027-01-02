@@ -6,9 +6,11 @@ const low = (s: string) => s.replace(/[‘’]/g, "'").toLowerCase();
 /** What tells one plain token from another. "*" stands for a size that isn't fixed. */
 export const tokenKey = (name: string, pt: string, colors: Iterable<string>) => `${low(name)}|${pt}|${[...colors].sort().join('')}`;
 
+/** Scryfall's pictures are small already and go to the browser as they are. */
+const place = (url: string) => (url.includes('scryfall.io/') ? url : register(url));
 const FILE = new URL('../data/art.json', import.meta.url), data: { basics: Record<string, string[]>; tokens: Record<string, string> } = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : { basics: {}, tokens: {} };
-const basics = new Map(Object.entries(data.basics).map(([k, v]) => [k, v.map(register)])), exact = new Map<string, string>(), colored = new Map<string, string>(), named = new Map<string, string>();
-for (const [k, url] of Object.entries(data.tokens)) { const [name, , colors] = k.split('|'), at = register(url); exact.set(k, at); if (!colored.has(`${name}|${colors}`)) colored.set(`${name}|${colors}`, at); if (!named.has(name)) named.set(name, at); }
+const basics = new Map(Object.entries(data.basics).map(([k, v]) => [k, v.map(place)])), exact = new Map<string, string>(), colored = new Map<string, string>(), named = new Map<string, string>();
+for (const [k, url] of Object.entries(data.tokens)) { const [name, , colors] = k.split('|'), at = place(url); exact.set(k, at); if (!colored.has(`${name}|${colors}`)) colored.set(`${name}|${colors}`, at); if (!named.has(name)) named.set(name, at); }
 
 /** One of many printings of a basic land. The same card keeps its printing for the whole match. */
 export function basicArt(name: string, card: number, match: number): string | undefined { const all = basics.get(name); return all?.[(Math.imul(card + 1, 2654435761) + match >>> 0) % all.length]; }

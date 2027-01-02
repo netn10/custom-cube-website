@@ -40,8 +40,8 @@ const Rules = ({ text }: { text?: string }) => <>{(text ?? '').split(/((?:\{[^}]
 export function FullCard({ card, big, className = '', style }: { card: CardView; /** Large enough to read. */ big?: boolean; className?: string; style?: React.CSSProperties }) {
   if (card.hidden) return <div className={`card-back ${className}`} style={style} role="img" aria-label="A hidden card" />;
   if (card.img) return isRotatedCardType(card.type)
-    ? <div className={`battle-frame ${className}`} style={style}><img src={art(card.img, big ? 'l' : 's')} alt={card.name} draggable={false} className="battle-rotate" /></div>
-    : <img src={art(card.img, big ? 'l' : 's')} alt={card.name} draggable={false} className={`card-img ${className}`} style={style} />;
+    ? <div className={`battle-frame ${className}`} style={style}><span aria-hidden className="loading-name">{card.name}</span><img src={art(card.img, big ? 'l' : 's')} alt={card.name} draggable={false} className="battle-rotate" /></div>
+    : <span role="img" aria-label={card.name} className={`card-img ${className}`} style={style}><span aria-hidden className="loading-name">{card.name}</span><img src={art(card.img, big ? 'l' : 's')} alt="" draggable={false} /></span>;
   return (
     <div className={`typeset ${className}`} style={style}>
       <div className="flex items-center justify-between gap-1 font-bold leading-tight"><span>{card.name}</span><Cost cost={card.cost} size={13} /></div>

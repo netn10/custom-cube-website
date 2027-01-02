@@ -30,8 +30,8 @@ const START: GameState = { link: 'connecting', name: '', online: 0, waiting: 0, 
 const here = typeof window === 'undefined' ? undefined : window.location;
 export const GAME_URL = process.env.NEXT_PUBLIC_GAME_URL || (!here || here.hostname === 'localhost' ? 'ws://localhost:4400' : `${here.protocol === 'https:' ? 'wss' : 'ws'}://${here.host}/game`);
 
-/** A card picture from the game server: small for the table, large for reading. */
-export const art = (img: string, size: 's' | 'l' = 's') => (img.startsWith('/img/') ? `${GAME_URL.replace(/^ws/, 'http')}${img}-${size}.webp` : img);
+/** A card picture: small for the table, large for reading. The cube's own come from the game server, others from Scryfall. */
+export const art = (img: string, size: 's' | 'l' = 's') => (img.startsWith('/img/') ? `${GAME_URL.replace(/^ws/, 'http')}${img}-${size}.webp` : size === 's' ? img.replace('.io/large/', '.io/normal/') : img);
 
 const store = { get: (k: string) => { try { return localStorage.getItem(k) ?? ''; } catch { return ''; } }, set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window */ } } };
 

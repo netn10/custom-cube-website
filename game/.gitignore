@@ -1,5 +1,6 @@
 node_modules
 data/images
+data/images.tar
 # Only the card ratings and the bot in use are kept
 bot/trained/*
 !bot/trained/ratings.json

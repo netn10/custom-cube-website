@@ -13,7 +13,7 @@ import { build, pool, randomDecks, type Ratings } from '../bot/decks.ts';
 import { rng } from '../bot/random.ts';
 import { Draft } from './draft.ts';
 import { seat, Table, type Seat } from './table.ts';
-import { prepare, serve } from './images.ts';
+import { prepare, serve, unpack } from './images.ts';
 import { LEVELS, RemoteBot, TRAINED, type Level } from './bots.ts';
 import { basicsIn, imageOf } from './view.ts';
 load();
@@ -149,6 +149,7 @@ function leave(c: Client) { unqueue(c); waitingDeck.delete(c.id); clearTimeout(c
 // ---- connections ----
 
 const allowed = (process.env.ALLOW_ORIGIN ?? '').split(',').map(s => s.trim()).filter(Boolean);
+if (process.env.IMAGE_PACK) unpack(process.env.IMAGE_PACK).then(n => say(`${n} pictures unpacked`), e => say(`no picture pack: ${(e as Error).message}`));
 /** Answers a web request: a card picture, or a sign of life. */
 export function answer(q: IncomingMessage, r: ServerResponse, base = '') { if (serve(new URL(q.url ?? '/', 'http://x').pathname.slice(base.length), r)) return; r.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' }); r.end(JSON.stringify({ ok: true, online: [...clients.values()].filter(c => c.ws).length, trained })); }
 const wss = new WebSocketServer({ noServer: true, maxPayload: 64 * 1024 }), alive = new WeakSet<WebSocket>();
